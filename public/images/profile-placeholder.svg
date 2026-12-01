@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 520" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="480" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171717"/>
+      <stop offset="55%" stop-color="#202326"/>
+      <stop offset="100%" stop-color="#303638"/>
+    </linearGradient>
+    <radialGradient id="orangeGlow" cx="0.7" cy="0.25" r="0.65">
+      <stop offset="0%" stop-color="#FF7733" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#171717" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="120" y1="360" x2="360" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7733"/>
+      <stop offset="100%" stop-color="#F2A36B"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="520" rx="24" fill="url(#bgGrad)"/>
+  <rect width="480" height="520" rx="24" fill="url(#orangeGlow)"/>
+  <g opacity="0.22" stroke="#383D42" stroke-width="1">
+    <path d="M0 104h480M0 208h480M0 312h480M0 416h480"/>
+    <path d="M96 0v520M192 0v520M288 0v520M384 0v520"/>
+  </g>
+  <circle cx="240" cy="186" r="76" fill="#292929" stroke="#383D42" stroke-width="2"/>
+  <circle cx="240" cy="186" r="76" stroke="#FF7733" stroke-width="2.5" opacity="0.55"/>
+  <path d="M120 454c0-66.274 53.726-120 120-120s120 53.726 120 120v20H120v-20Z" fill="#292929" stroke="#383D42" stroke-width="1.5"/>
+  <path d="M168 386h144" stroke="url(#accentGrad)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="44" y="42" width="184" height="36" rx="18" fill="#202326" stroke="#383D42"/>
+  <circle cx="66" cy="60" r="6" fill="#FF7733"/>
+  <text x="82" y="65" fill="#F5F5F5" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">Profile Photo Slot</text>
+  <rect x="248" y="438" width="192" height="42" rx="12" fill="#202326" stroke="#383D42"/>
+  <text x="266" y="464" fill="#B8B8B8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Editable Personal Portrait</text>
+</svg>

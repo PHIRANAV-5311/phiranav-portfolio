@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Graphite & Burnt Orange Design Token System
+   Light Mode (:root) & Dark Mode (.dark — primary experience)
+   ========================================================================== */
+:root {
+  --bg-canvas: #F7F8FA;
+  --bg-secondary: #EFF1F3;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F9FAFB;
+  --bg-muted: #EFF1F3;
+
+  --ink-primary: #171717;
+  --ink-secondary: #555D66;
+  --ink-muted: #808792;
+
+  --border-subtle: #E2E5E9;
+  --divider-subtle: #E9ECEF;
+
+  --accent-primary: #B94719;
+  --accent-primary-hover: #9C3A12;
+  --accent-secondary: #8F3E1C;
+  --accent-soft: #FCE8DD;
+  --accent-signal: #26794D;
+  --status-warning: #98601B;
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(23, 23, 23, 0.08);
+  --glass-shadow: 0 18px 42px -18px rgba(23, 23, 23, 0.14);
+  --orange-glow: rgba(185, 71, 25, 0.14);
+}
+
+.dark {
+  --bg-canvas: #171717;
+  --bg-secondary: #202326;
+  --bg-surface: #292929;
+  --bg-elevated: #303638;
+  --bg-muted: #202326;
+
+  --ink-primary: #F5F5F5;
+  --ink-secondary: #B8B8B8;
+  --ink-muted: #858585;
+
+  --border-subtle: #383D42;
+  --divider-subtle: #323538;
+
+  --accent-primary: #FF7733;
+  --accent-primary-hover: #FF8B52;
+  --accent-secondary: #F2A36B;
+  --accent-soft: #422719;
+  --accent-signal: #55B987;
+  --status-warning: #F2B35D;
+
+  --glass-bg: rgba(41, 41, 41, 0.62);
+  --glass-bg-strong: rgba(32, 35, 38, 0.82);
+  --glass-border: rgba(245, 245, 245, 0.1);
+  --glass-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.65);
+  --orange-glow: rgba(255, 119, 51, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.prose-measure {
+  max-width: 72ch;
+}
+
+/* Signature Burnt Orange Gradient Text */
+.text-burnt-gradient {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary Theme Gradients */
+.bg-hero-ambient {
+  background:
+    radial-gradient(65% 55% at 78% 24%, var(--orange-glow), transparent 65%),
+    linear-gradient(155deg, var(--bg-canvas) 0%, var(--bg-secondary) 55%, var(--bg-surface) 100%);
+}
+
+.bg-closing-ambient {
+  background:
+    radial-gradient(60% 80% at 50% 0%, var(--orange-glow), transparent 70%),
+    linear-gradient(160deg, #171717 0%, #252525 52%, #303638 100%);
+}
+
+/* Glassmorphism System (Selective Use Only) */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-nav {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* Subtle 3D Card Depth (Desktop Hover) */
+.card-3d-surface {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 280ms ease;
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .card-3d-surface:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent-primary) 55%, transparent);
+    box-shadow: 0 18px 38px -18px var(--orange-glow), 0 10px 24px -14px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.btn-primary-glow {
+  background: var(--accent-primary);
+  box-shadow: 0 10px 26px -10px var(--orange-glow);
+  transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.btn-primary-glow:hover {
+  background: var(--accent-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -8px var(--orange-glow);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .card-3d-surface:hover,
+  .btn-primary-glow:hover {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,53 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 497 >>
+stream
+BT
+/F1 18 Tf
+54 730 Td
+(Phiranav - Resume Template Placeholder) Tj
+/F1 11 Tf
+0 -26 Td
+(SEO Specialist | Technical SEO | On-Page SEO | Off-Page SEO | Google Ads) Tj
+0 -22 Td
+(DevOps Technical Background -> Search Engine Optimization & AEO) Tj
+0 -34 Td
+(NOTE: Replace public/resume.pdf with your final personal Resume PDF.) Tj
+0 -24 Td
+(Core Focus Areas:) Tj
+0 -18 Td
+(- Technical SEO: Crawlability, Indexability, Core Web Vitals, Schema Markup) Tj
+0 -18 Td
+(- On-Page SEO: Intent Mapping, Meta Optimization, Heading Hierarchy, Alt Text) Tj
+0 -18 Td
+(- DevOps Foundation: Linux, Git/GitHub, Docker, CI/CD, Performance) Tj
+0 -18 Td
+(- Digital Marketing: Google Search Ads Fundamentals, Landing Page UX, AEO) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000229 00000 n 
+0000000778 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+846
+%%EOF

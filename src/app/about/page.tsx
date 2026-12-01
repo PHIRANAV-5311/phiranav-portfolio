@@ -1,0 +1,210 @@
+import Link from "next/link";
+import { siteConfig } from "@/data/site";
+import { careerTimeline } from "@/data/timeline";
+import { buildBreadcrumbSchema, buildPageMetadata, buildProfilePageSchema } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+
+export const metadata = buildPageMetadata({
+  title: "About Me | From DevOps Infrastructure to Technical SEO",
+  description:
+    "Discover how a DevOps technical background strengthens website architecture, Core Web Vitals, crawlability, and modern SEO & AEO strategy in India.",
+  path: "/about",
+  type: "profile",
+});
+
+export default function AboutPage() {
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ];
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <JsonLd data={[buildProfilePageSchema(), buildBreadcrumbSchema(breadcrumbs)]} />
+      <Breadcrumbs items={breadcrumbs} />
+
+      {/* Direct AEO Answer & Story Header */}
+      <section className="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <h1 className="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
+            From DevOps Infrastructure to Search Engine Optimization
+          </h1>
+          <p className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--accent-soft)] p-4 text-sm leading-relaxed text-[var(--ink-primary)]">
+            <strong>Direct Summary:</strong> {siteConfig.usp} Moving from technical operations into
+            Digital Marketing brings engineering clarity to crawlability, Core Web Vitals, clean
+            deployments, and Answer Engine Optimization (AEO).
+          </p>
+
+          <div className="prose-measure mt-6 space-y-4 text-base leading-relaxed text-[var(--ink-secondary)]">
+            <p>
+              My professional path began in DevOps and technical operations—working with Linux
+              environments, Git repositories, containers, deployment pipelines, and web hosting
+              fundamentals. Over time, I became deeply interested in what happens after a website is
+              deployed: how search engines discover URLs, evaluate page performance, and decide
+              which pages deserve visibility.
+            </p>
+            <p>
+              That curiosity led me into Search Engine Optimization and Digital Marketing. While
+              studying On-Page SEO, Technical SEO, Off-Page SEO, and Google Ads, I realized my
+              technical background wasn&apos;t separate from marketing—it was a practical
+              advantage. Understanding HTTP response codes, caching, render blocking, and clean
+              HTML architecture makes it much easier to diagnose why websites lose crawl efficiency
+              or fail mobile speed thresholds.
+            </p>
+            <p>
+              To turn study into practical execution, I built SEO-optimized portfolio websites for
+              users—applying semantic HTML, descriptive metadata, XML sitemaps, mobile-first design,
+              and Schema.org structured data from the start. Today, I am transitioning intentionally
+              into a dedicated SEO &amp; Digital Marketing career in India, focused on honest work,
+              measurable foundations, and continuous improvement across traditional SEO and AI-driven
+              Answer Engine Optimization (AEO).
+            </p>
+          </div>
+        </div>
+
+        <aside className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 lg:col-span-4">
+          <img
+            src={siteConfig.profileImage}
+            alt={siteConfig.profileImageAlt}
+            width={480}
+            height={520}
+            className="h-auto w-full rounded-xl border border-[var(--border-subtle)] object-cover"
+          />
+          <h2 className="mt-4 font-display text-lg font-bold text-[var(--ink-primary)]">
+            {siteConfig.name}
+          </h2>
+          <p className="text-xs font-medium text-[var(--accent-primary)]">{siteConfig.roleTitle}</p>
+          <p className="mt-3 text-sm text-[var(--ink-secondary)]">
+            {siteConfig.contact.availabilityNote}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <Link
+              href="/projects"
+              className="btn-primary-glow rounded-xl px-4 py-2 text-xs font-semibold text-white"
+            >
+              Explore Projects
+            </Link>
+            <a
+              href={siteConfig.resumePath}
+              download
+              className="rounded-xl border border-[var(--border-subtle)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+            >
+              Download Resume
+            </a>
+          </div>
+        </aside>
+      </section>
+
+      {/* How DevOps & SEO Complement Each Other */}
+      <section aria-labelledby="devops-seo-bridge" className="mt-16">
+        <h2
+          id="devops-seo-bridge"
+          className="font-display text-2xl font-bold text-[var(--ink-primary)]"
+        >
+          How DevOps and Technical SEO Complement Each Other
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm text-[var(--ink-secondary)]">
+          Each technical operations habit translates directly into cleaner search engine
+          crawlability and stronger user experience.
+        </p>
+
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-muted)]">
+                <th className="px-5 py-3.5 font-display font-semibold text-[var(--ink-primary)]">
+                  DevOps / Technical Concept
+                </th>
+                <th className="px-5 py-3.5 font-display font-semibold text-[var(--ink-primary)]">
+                  Direct Impact on SEO &amp; AEO
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              <tr>
+                <td className="px-5 py-3.5 font-medium text-[var(--ink-primary)]">
+                  Server &amp; HTTP Status Discipline
+                </td>
+                <td className="px-5 py-3.5 text-[var(--ink-secondary)]">
+                  Clean 200 / 301 / 404 responses, HTTPS enforcement, and zero redirect chains.
+                </td>
+              </tr>
+              <tr>
+                <td className="px-5 py-3.5 font-medium text-[var(--ink-primary)]">
+                  Performance, Caching &amp; Asset Pipelines
+                </td>
+                <td className="px-5 py-3.5 text-[var(--ink-secondary)]">
+                  Faster Time to First Byte (TTFB), lower LCP, and stable CLS on Indian mobile networks.
+                </td>
+              </tr>
+              <tr>
+                <td className="px-5 py-3.5 font-medium text-[var(--ink-primary)]">
+                  Git &amp; CI/CD Release Hygiene
+                </td>
+                <td className="px-5 py-3.5 text-[var(--ink-secondary)]">
+                  Prevents accidental staging noindex leaks, broken robots.txt rules, or missing canonicals.
+                </td>
+              </tr>
+              <tr>
+                <td className="px-5 py-3.5 font-medium text-[var(--ink-primary)]">
+                  Structured Code &amp; Static HTML Delivery
+                </td>
+                <td className="px-5 py-3.5 text-[var(--ink-secondary)]">
+                  Ensures search crawlers and AI answer engines read full content immediately without JS delays.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Career Journey Timeline */}
+      <section aria-labelledby="career-timeline-heading" className="mt-16">
+        <h2
+          id="career-timeline-heading"
+          className="font-display text-2xl font-bold text-[var(--ink-primary)]"
+        >
+          Career Journey &amp; Transition Timeline
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm text-[var(--ink-secondary)]">
+          A step-by-step progression from DevOps infrastructure learning to hands-on Technical SEO,
+          portfolio builds, and AEO.
+        </p>
+
+        <ol className="mt-8 space-y-5">
+          {careerTimeline.map((stage) => (
+            <li
+              key={stage.step}
+              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-soft)] font-mono text-xs font-bold text-[var(--accent-primary)]">
+                    0{stage.step}
+                  </span>
+                  <span className="text-xs font-semibold text-[var(--accent-signal)]">
+                    {stage.phaseLabel}
+                  </span>
+                </div>
+                <span className="font-mono text-xs text-[var(--ink-secondary)]">
+                  {stage.editablePeriod}
+                </span>
+              </div>
+
+              <h3 className="mt-3 font-display text-lg font-bold text-[var(--ink-primary)]">
+                {stage.title}
+              </h3>
+              <p className="mt-2 text-sm text-[var(--ink-secondary)]">{stage.summary}</p>
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[var(--ink-secondary)]">
+                {stage.keyTakeaways.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  );
+}
