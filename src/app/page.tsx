@@ -147,11 +147,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* About Me Preview (Editorial + Profile Frame) */}
+      {/* About Me Preview (Editorial + DevOps-to-SEO Pillars) */}
       <section aria-labelledby="about-preview-heading" className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <StagedReveal className="grid gap-10 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <StagedReveal className="grid gap-10 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
                 DevOps to Digital Marketing
               </p>
@@ -169,43 +169,9 @@ export default function HomePage() {
                 slow or poorly structured.
               </p>
 
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {[
-                  {
-                    icon: Layers,
-                    title: "Website Architecture",
-                    text: "Logical URL structures, shallow click depth, and semantic HTML.",
-                  },
-                  {
-                    icon: Gauge,
-                    title: "Core Web Vitals",
-                    text: "LCP, INP, and CLS awareness backed by asset and font optimization.",
-                  },
-                  {
-                    icon: Search,
-                    title: "Crawling & Indexing",
-                    text: "XML sitemaps, robots.txt accuracy, canonicals, and clean status codes.",
-                  },
-                  {
-                    icon: Code2,
-                    title: "Deployment Discipline",
-                    text: "Git workflows and release checks that prevent SEO regressions.",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
-                  >
-                    <item.icon className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-                    <h3 className="mt-2 font-display text-sm font-bold text-[var(--ink-primary)]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                      {item.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <p className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 text-sm leading-relaxed text-[var(--ink-primary)]">
+                {siteConfig.usp}
+              </p>
 
               <div className="mt-6">
                 <Link
@@ -217,25 +183,42 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 lg:col-span-5">
-              <img
-                src={siteConfig.profileImage}
-                alt={siteConfig.profileImageAlt}
-                width={480}
-                height={520}
-                className="h-auto w-full rounded-xl border border-[var(--border-subtle)] object-cover"
-              />
-              <div className="mt-4">
-                <p className="font-display text-lg font-bold text-[var(--ink-primary)]">
-                  {siteConfig.name}
-                </p>
-                <p className="font-mono text-xs text-[var(--accent-primary)]">
-                  {siteConfig.roleTitle}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                  {siteConfig.usp}
-                </p>
-              </div>
+            <div className="grid gap-3.5 sm:grid-cols-2 lg:col-span-6">
+              {[
+                {
+                  icon: Layers,
+                  title: "Website Architecture",
+                  text: "Logical URL structures, shallow click depth, and semantic HTML.",
+                },
+                {
+                  icon: Gauge,
+                  title: "Core Web Vitals",
+                  text: "LCP, INP, and CLS awareness backed by asset and font optimization.",
+                },
+                {
+                  icon: Search,
+                  title: "Crawling & Indexing",
+                  text: "XML sitemaps, robots.txt accuracy, canonicals, and clean status codes.",
+                },
+                {
+                  icon: Code2,
+                  title: "Deployment Discipline",
+                  text: "Git workflows and release checks that prevent SEO regressions.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5"
+                >
+                  <item.icon className="h-5 w-5 text-[var(--accent-primary)]" aria-hidden="true" />
+                  <h3 className="mt-3 font-display text-sm font-bold text-[var(--ink-primary)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
             </div>
           </StagedReveal>
         </div>
@@ -348,9 +331,13 @@ export default function HomePage() {
                     <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-primary)]">
                       {project.category}
                     </span>
-                    {project.isPlaceholder && (
+                    {project.isPlaceholder ? (
                       <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
-                        Editable Template
+                        Illustrative Audit
+                      </span>
+                    ) : (
+                      <span className="rounded-full border border-[var(--accent-signal)]/40 bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent-signal)]">
+                        Live Site Audit
                       </span>
                     )}
                   </div>

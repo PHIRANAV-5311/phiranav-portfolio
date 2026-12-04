@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { AlertTriangle, ExternalLink, Eye, ShieldAlert } from "lucide-react";
 import { projectsData } from "@/data/projects";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -52,9 +53,13 @@ export default async function CaseStudyDetailPage({
         <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-primary)]">
           {project.category}
         </span>
-        {project.isPlaceholder && (
+        {project.isPlaceholder ? (
           <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)]">
-            Editable Case Study Template — Replace with Verified Data
+            Illustrative Audit Scenario — Zero Fabricated Metrics
+          </span>
+        ) : (
+          <span className="rounded-full border border-[var(--accent-signal)]/40 bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--accent-signal)]">
+            Live Website Diagnostic Audit
           </span>
         )}
       </div>
@@ -62,9 +67,20 @@ export default async function CaseStudyDetailPage({
       <h1 className="mt-3 font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
         {project.title}
       </h1>
-      <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-        Client / Context: {project.clientType}
-      </p>
+      <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-[var(--ink-secondary)]">
+        <span>Client / Context: {project.clientType}</span>
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-[var(--accent-primary)] hover:underline"
+          >
+            Audited Live URL
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        )}
+      </div>
 
       <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)]">
         <img
@@ -79,11 +95,13 @@ export default async function CaseStudyDetailPage({
       {/* Before / After Metadata Comparison */}
       <section className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
         <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-          Visual Metadata Comparison (Before vs. After)
+          Metadata &amp; Head Signal Comparison (Before vs. Recommended)
         </h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
-            <p className="font-mono text-xs font-semibold text-[var(--ink-secondary)]">Before</p>
+            <p className="font-mono text-xs font-semibold text-[var(--ink-secondary)]">
+              Observed / Before
+            </p>
             <p className="mt-2 text-sm font-semibold text-[var(--ink-primary)]">
               {project.metaOptimizationExample.beforeTitle}
             </p>
@@ -92,7 +110,9 @@ export default async function CaseStudyDetailPage({
             </p>
           </div>
           <div className="rounded-xl border border-[var(--accent-signal)]/50 bg-[var(--bg-canvas)] p-4">
-            <p className="font-mono text-xs font-semibold text-[var(--accent-signal)]">After</p>
+            <p className="font-mono text-xs font-semibold text-[var(--accent-signal)]">
+              Recommended / After
+            </p>
             <p className="mt-2 text-sm font-semibold text-[var(--ink-primary)]">
               {project.metaOptimizationExample.afterTitle}
             </p>
@@ -102,6 +122,69 @@ export default async function CaseStudyDetailPage({
           </div>
         </div>
       </section>
+
+      {/* Black-Hat / Spam Policy Risks (when present) */}
+      {project.blackHatAndSpamRisks && project.blackHatAndSpamRisks.length > 0 && (
+        <section className="mt-8 rounded-2xl border border-[var(--status-warning)]/40 bg-[var(--bg-surface)] p-6">
+          <div className="flex items-center gap-2">
+            <ShieldAlert className="h-5 w-5 text-[var(--status-warning)]" aria-hidden="true" />
+            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+              Black-Hat, Gray-Hat &amp; Spam Policy Flaws Identified
+            </h2>
+          </div>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            {project.blackHatAndSpamRisks.map((risk) => (
+              <li key={risk}>{risk}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* E-E-A-T Evaluation (when present) */}
+      {project.eeatEvaluation && (
+        <section className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+            E-E-A-T Evaluation (Experience, Expertise, Authoritativeness, Trustworthiness)
+          </h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {[
+              { label: "Experience", value: project.eeatEvaluation.experience },
+              { label: "Expertise", value: project.eeatEvaluation.expertise },
+              { label: "Authoritativeness", value: project.eeatEvaluation.authoritativeness },
+              { label: "Trustworthiness", value: project.eeatEvaluation.trustworthiness },
+            ].map((pillar) => (
+              <div
+                key={pillar.label}
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
+              >
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+                  {pillar.label}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {pillar.value}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* UX & Visual Findings (when present) */}
+      {project.uxAndVisualFindings && project.uxAndVisualFindings.length > 0 && (
+        <section className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <div className="flex items-center gap-2">
+            <Eye className="h-5 w-5 text-[var(--accent-primary)]" aria-hidden="true" />
+            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+              Observed UX, Layout &amp; Visual Hierarchy Flaws
+            </h2>
+          </div>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+            {project.uxAndVisualFindings.map((finding) => (
+              <li key={finding}>{finding}</li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* 10-Section Case Study Breakdown */}
       <div className="mt-8 grid gap-6">
@@ -125,9 +208,12 @@ export default async function CaseStudyDetailPage({
           </section>
 
           <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-              3. Challenges Identified
-            </h2>
+            <div className="flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+              <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+                3. Challenges &amp; Flaws Identified
+              </h2>
+            </div>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[var(--ink-secondary)]">
               {cs.challengesIdentified.map((item) => (
                 <li key={item}>{item}</li>
@@ -194,7 +280,7 @@ export default async function CaseStudyDetailPage({
 
           <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
             <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-              9. Final Implementation
+              9. Final Implementation Plan
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
               {cs.finalImplementation}
@@ -214,7 +300,7 @@ export default async function CaseStudyDetailPage({
 
         <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-            10. Verified Results &amp; Lessons Learned
+            10. Verified Status &amp; Lessons Learned
           </h2>
           <p className="mt-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 text-sm text-[var(--ink-primary)]">
             {project.verifiedResults}

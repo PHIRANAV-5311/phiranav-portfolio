@@ -58,9 +58,13 @@ export default function CaseStudiesPage() {
                 <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-primary)]">
                   {project.category}
                 </span>
-                {project.isPlaceholder && (
+                {project.isPlaceholder ? (
                   <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2.5 py-0.5 text-xs text-[var(--ink-secondary)]">
-                    Editable Template
+                    Illustrative Audit
+                  </span>
+                ) : (
+                  <span className="rounded-full border border-[var(--accent-signal)]/40 bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent-signal)]">
+                    Live Site Audit
                   </span>
                 )}
               </div>

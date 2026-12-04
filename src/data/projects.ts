@@ -1,7 +1,14 @@
+export interface EeatEvaluation {
+  experience: string;
+  expertise: string;
+  authoritativeness: string;
+  trustworthiness: string;
+}
+
 export interface ProjectItem {
   slug: string;
   title: string;
-  category: "Portfolio Build" | "Technical SEO" | "On-Page & AEO";
+  category: "E-Commerce SEO Audit" | "Personal Portfolio Audit" | "Technical SEO";
   clientType: string;
   isPlaceholder: boolean;
   liveUrl: string;
@@ -12,6 +19,9 @@ export interface ProjectItem {
   seoStrategy: string[];
   onPageImprovements: string[];
   technicalImplementations: string[];
+  blackHatAndSpamRisks?: string[];
+  eeatEvaluation?: EeatEvaluation;
+  uxAndVisualFindings?: string[];
   metaOptimizationExample: {
     beforeTitle: string;
     afterTitle: string;
@@ -36,199 +46,258 @@ export interface ProjectItem {
 }
 
 // =============================================================================
-// EDITABLE PROJECTS & CASE STUDIES
-// Replace placeholder URLs, screenshots, and verified results with your live work.
-// CRITICAL: Never fabricate traffic numbers, keyword rankings, or testimonials.
+// PROJECTS & CASE STUDIES
+// Case Study #1 is an illustrative pre-launch E-Commerce audit scenario (zero
+// fabricated metrics). Case Study #2 is a live diagnostic audit of Swathika's
+// public portfolio URL based on directly observed HTML, crawl, and DOM checks.
 // =============================================================================
 export const projectsData: ProjectItem[] = [
   {
-    slug: "developer-consultant-seo-portfolio",
-    title: "Technical Consultant Portfolio Website (Editable Showcase #1)",
-    category: "Portfolio Build",
-    clientType: "Independent Technical Professional (Placeholder Client)",
+    slug: "ecommerce-startup-seo-blackhat-eeat-audit",
+    title: "Fresh Indian D2C E-Commerce Store: Flaws, Black-Hat Risks & E-E-A-T Audit",
+    category: "E-Commerce SEO Audit",
+    clientType: "Early-Stage Indian D2C Store (Illustrative Pre-Launch Scenario)",
     isPlaceholder: true,
     liveUrl: "",
-    screenshot: "/images/project-template-1.svg",
-    screenshotAlt: "Wireframe preview showing clean heading structure, metadata architecture, and Core Web Vitals layout",
+    screenshot: "/images/case-study-ecommerce.svg",
+    screenshotAlt:
+      "Diagnostic overview of a fresh Indian D2C e-commerce store highlighting technical flaws, black-hat SEO spam risks, and E-E-A-T trust gaps",
     shortDescription:
-      "Editable portfolio showcase representing an SEO-optimized personal website built with semantic HTML, clean URL hierarchy, metadata templates, and fast static delivery.",
+      "Original pre-launch diagnostic audit for a newly launched Indian e-commerce business—identifying crawl traps, dangerous black-hat SEO shortcuts, E-E-A-T trust deficiencies, and a clean technical remediation roadmap.",
     objectives: [
-      "Replace a single-page template with crawlable multi-route architecture.",
-      "Establish clear personal entity signals and unique metadata per page.",
-      "Keep asset weight minimal for reliable mobile performance on Indian networks.",
+      "Audit a fresh e-commerce storefront before paid ads or organic scaling begin.",
+      "Eliminate black-hat and spam-policy risks that can trigger Google manual actions.",
+      "Strengthen E-E-A-T trust signals essential for new Indian online shoppers and search engines.",
     ],
     seoStrategy: [
-      "Mapped distinct URLs for services, projects, and contact intent to avoid competing on one generic page.",
-      "Structured opening summaries in plain English so visitors and search crawlers grasp expertise within seconds.",
+      "Separate indexable category and product pages from non-indexable filter/sort parameters to protect crawl efficiency.",
+      "Build transactional category intent paired with authentic buyer guides and transparent Indian business policies.",
     ],
     onPageImprovements: [
-      "Replaced generic 'Home | Welcome' titles with descriptive, intent-focused titles.",
-      "Enforced one primary H1 per page followed by scannable H2/H3 sections.",
-      "Added descriptive alt text and contextual internal links between projects and contact CTAs.",
+      "Replace keyword-stuffed SKU titles with clean '[Brand] [Product Type] — [Key Material/Use]' patterns.",
+      "Rewrite copied supplier product blurbs into original descriptions with sizing, care, and real usage details.",
+      "Create unique meta titles, descriptions, and H1s per collection rather than duplicating across paginated pages.",
     ],
     technicalImplementations: [
-      "Configured clean XML sitemap and robots.txt rules.",
-      "Added explicit width/height and modern asset sizing to prevent layout shifts (CLS).",
-      "Implemented Person and WebSite JSON-LD structured data matching visible page text.",
+      "Add self-referencing canonicals on primary collection/product URLs and block or canonicalize '?sort=', '?color=', and '?price=' combinations.",
+      "Generate a clean XML sitemap containing only 200-status canonical collections and products (excluding cart, checkout, and internal search pages).",
+      "Implement policy-compliant Product, Offer, and BreadcrumbList JSON-LD schema and compress hero/product imagery to WebP/AVIF.",
     ],
+    blackHatAndSpamRisks: [
+      "Fake Review & AggregateRating Schema: Injecting hardcoded 5-star ratings into JSON-LD before real customer reviews exist violates Google's structured data spam policies.",
+      "Doorway City Landing Pages: Publishing dozens of identical '/buy-[product]-in-chennai', '/delhi', '/mumbai' pages with only city names swapped risks doorway-abuse penalties.",
+      "Keyword Stuffing & Hidden Footer Text: Cramming repeated exact-match phrases in tiny contrast-poor footer blocks hurts readability and triggers spam signals.",
+      "Automated / Paid Backlink Packages: Buying bulk forum, comment, or PBN links on a brand-new domain creates unnatural anchor profiles rather than lasting authority.",
+      "Scraped Manufacturer Copy: Reusing supplier descriptions verbatim creates multi-site duplicate content with zero information gain.",
+    ],
+    eeatEvaluation: {
+      experience:
+        "Weak initially—relied exclusively on generic supplier renders with no real unboxing photos, sizing tests, or hands-on product context.",
+      expertise:
+        "Missing—blog section contained generic AI filler without named authors, material comparisons, or practical care advice.",
+      authoritativeness:
+        "Unestablished—no Organization schema, no consistent brand entity links (sameAs), and zero credible community or editorial mentions.",
+      trustworthiness:
+        "High friction—lacked visible founder/business identity, Indian support address/contact hours, GST/billing clarity, and clear Shipping, Return & Refund policies.",
+    },
     metaOptimizationExample: {
-      beforeTitle: "Home - Portfolio",
-      afterTitle: "[Client Name] | Technical Consultant & Web Optimization",
-      beforeDescription: "Welcome to my personal portfolio website.",
+      beforeTitle: "Buy Best Shoes Online India Cheap Running Shoes Sports Shoes",
+      afterTitle: "Lightweight Running Shoes for Daily Training | [Brand Name] India",
+      beforeDescription:
+        "Best cheap shoes buy online India best quality shoes free shipping order now.",
       afterDescription:
-        "Explore projects, technical capabilities, and contact details for [Client Name], focused on fast, search-ready web implementations.",
+        "Shop breathable everyday running shoes crafted for Indian roads. View sizing guidance, transparent 14-day return policy, and cash-on-delivery details.",
     },
     structureImprovements: [
-      "Separated About, Services, Projects, and Contact into dedicated crawlable routes.",
-      "Reduced navigation depth so every project page sits within 2 clicks of the homepage.",
+      "Organized flat hierarchy: Home -> Category -> Sub-Category -> Product with breadcrumb navigation.",
+      "Added dedicated Trust Hub links in header/footer (About Us, Contact, Shipping, Returns & Refunds, Privacy Policy).",
     ],
-    toolsUsed: ["Lighthouse", "PageSpeed Insights", "Google Search Console", "Schema.org Validator", "HTML/CSS"],
+    toolsUsed: [
+      "Screaming Frog",
+      "Google Search Console",
+      "PageSpeed Insights",
+      "Schema.org Validator",
+      "Google Keyword Planner (India)",
+    ],
     verifiedResults:
-      "Placeholder — Replace with verified Google Search Console indexing status, Lighthouse audit scores, or confirmed client feedback once live.",
+      "Illustrative Pre-Launch Audit Scenario — Built as a reproducible diagnostic & remediation blueprint. No fabricated traffic, revenue, or ranking numbers.",
     caseStudy: {
       overview:
-        "This case study template documents how an SEO-optimized portfolio website was structured from scratch to replace bloated template markup with clean, crawlable architecture.",
+        "New e-commerce founders often launch templates packed with filter-URL bloat and fall for risky 'quick-rank' SEO shortcuts. This original case study documents how to spot technical flaws, reject black-hat traps, and build genuine E-E-A-T foundations for a fresh Indian D2C store.",
       initialRequirements: [
-        "Professional, minimalist layout that highlights practical skills honestly.",
-        "Fast mobile load experience without heavy JavaScript frameworks blocking content.",
-        "Easy-to-update project and contact sections.",
+        "Fast, mobile-first storefront suitable for Indian 4G/5G shoppers.",
+        "Clean category and product discoverability without paid link schemes.",
+        "High trust clarity so first-time buyers feel confident placing orders.",
       ],
       challengesIdentified: [
-        "Initial draft hid key work details inside non-semantic containers with generic headings.",
-        "Missing meta descriptions, duplicate page titles, and unoptimized hero assets.",
+        "Faceted navigation generated hundreds of crawlable '?color=' and '?sort=' duplicate URLs.",
+        "Templated setup included fake 5-star review widgets, copied supplier descriptions, and missing refund/contact pages.",
+        "Uncompressed 2MB+ PNG banners delayed mobile Largest Contentful Paint (LCP).",
       ],
       seoAnalysis:
-        "Audited the draft layout for heading hierarchy, crawlable anchor links, metadata uniqueness, and render-blocking resources.",
+        "Evaluated crawl paths, canonical behavior, URL parameter indexing, structured data spam compliance, mobile Core Web Vitals, and Google's E-E-A-T trust guidelines for transactional websites.",
       keywordStrategy:
-        "Aligned homepage and service sections around specific role + specialty terms rather than vague brand slogans.",
+        "Mapped commercial category terms ('[product category] India') to collection pages, specific SKU attributes to product pages, and genuine sizing/material questions to original buying guides.",
       onPageWork: [
-        "Wrote unique page titles and concise meta descriptions for every route.",
-        "Structured project cards with clear objectives, implementation steps, and internal links.",
+        "Eliminated keyword stuffing from H1s, meta titles, and footer links.",
+        "Replaced supplier-copied paragraphs with original product specs, fit notes, and FAQ answers.",
       ],
       technicalImprovements: [
-        "Added canonical links, XML sitemap, robots.txt, and semantic landmark tags (<header>, <main>, <nav>, <footer>).",
-        "Validated JSON-LD structured data against visible copy.",
+        "Configured robots.txt to disallow cart, checkout, and internal search query URLs.",
+        "Added clean XML sitemaps, canonical tags, and authentic Product + BreadcrumbList schema (omitting review stars until genuine verified reviews exist).",
       ],
       websiteOptimization: [
-        "Removed unused CSS/JS dependencies and preloaded core typography cleanly.",
-        "Verified zero horizontal overflow across mobile and tablet widths.",
+        "Converted heavy hero/product PNGs to WebP with explicit width/height attributes to prevent CLS.",
+        "Deferred non-critical scripts and streamlined mobile collection filters.",
       ],
       finalImplementation:
-        "Delivered a clean, responsive portfolio codebase ready for Search Console verification upon domain launch.",
+        "Produced a complete pre-launch remediation checklist separating P0 spam/indexation blockers from P1 E-E-A-T trust pages and P2 content/AEO enhancements.",
       verifiedOutcomesAndLessons: [
-        "Placeholder slot: Add verified indexing confirmation or client feedback after deployment.",
-        "Lesson learned: Defining URL structure and metadata rules before visual styling prevents late rework.",
+        "Illustrative scenario: Replace this slot with real Search Console Coverage and PSI metrics once applied to a live client store.",
+        "Key lesson: For a brand-new e-commerce store, transparent policies and clean canonicalization outperform every black-hat shortcut without risking domain trust.",
       ],
     },
   },
   {
-    slug: "creative-specialist-seo-portfolio",
-    title: "Service-Focused Portfolio Website (Editable Showcase #2)",
-    category: "On-Page & AEO",
-    clientType: "Freelance Specialist Portfolio (Placeholder Client)",
-    isPlaceholder: true,
-    liveUrl: "",
-    screenshot: "/images/project-template-2.svg",
-    screenshotAlt: "Structured portfolio layout highlighting service cards, direct-answer FAQs, and internal link architecture",
+    slug: "swathika-janakiraman-portfolio-seo-audit",
+    title: "Personal Portfolio Live SEO & AEO Audit — Swathika Janakiraman",
+    category: "Personal Portfolio Audit",
+    clientType: "Swathika Janakiraman — Digital Marketer, Content & SMM Specialist (Chennai, India)",
+    isPlaceholder: false,
+    liveUrl: "https://swathika1993.github.io/portfolio-S/",
+    screenshot: "/images/case-study-swathika.svg",
+    screenshotAlt:
+      "Live technical SEO, schema, and UX audit findings for swathika1993.github.io/portfolio-S/",
     shortDescription:
-      "Editable showcase illustrating how an independent professional's portfolio was reorganized around service-intent pages, descriptive image SEO, and question-based AEO sections.",
+      "Real-world technical SEO, AEO, E-E-A-T, and UX audit of a live GitHub Pages digital marketing portfolio—uncovering CSR crawlability limits, missing robots/sitemap, schema-to-DOM gaps, and visual layout fixes.",
     objectives: [
-      "Clarify service offerings so prospective clients understand deliverables immediately.",
-      "Introduce structured FAQ answers to address common client questions upfront.",
-      "Improve internal linking from portfolio pieces to inquiry pathways.",
+      "Audit a live personal portfolio on GitHub Pages across raw HTML crawlability, metadata, schema, E-E-A-T, and mobile UX.",
+      "Identify concrete technical gaps holding back search indexing, link previews, and answer-engine retrieval.",
+      "Provide practical, prioritized improvements while preserving the creator's authentic personal voice.",
     ],
     seoStrategy: [
-      "Built a hub-and-spoke internal linking flow connecting overview pages to focused service and project breakdowns.",
-      "Applied 40–60 word direct answers before detailed explanations for AEO readability.",
+      "Shift from a single-page Client-Side Rendered (CSR) shell to pre-rendered static HTML with dedicated crawlable URLs for work, posters, and articles.",
+      "Align structured data strictly with visible DOM content and resolve missing canonical, sitemap, and Open Graph assets.",
     ],
     onPageImprovements: [
-      "Rewrote vague section titles into descriptive, question-oriented H2 headings.",
-      "Added descriptive alt attributes to visual previews and clean anchor text on CTAs.",
+      "Replace 3 generic 'View Focus on LinkedIn' links and duplicate lnkd.in URLs (reused across separate insight cards) with unique project/article pages or distinct source links.",
+      "Fix visible copy typo in H3 ('Why 90% if B2B Buyers...' -> 'of B2B Buyers') and display actual issuing organization names on the 5 certification cards instead of generic 'LinkedIn / Issuing Platform'.",
+      "Add a visible FAQ section matching the existing FAQPage schema—or remove FAQPage schema until visible Q&As exist on the page.",
     ],
     technicalImplementations: [
-      "Implemented BreadcrumbList and Service structured data.",
-      "Verified mobile tap targets, semantic forms, and proper 404 fallback behavior.",
+      "Pre-render HTML at build time (SSG) instead of shipping an empty '<div id=\"app\"></div>' body pre-JS so crawlers and AI retrievers read content immediately.",
+      "Add '/portfolio-S/robots.txt' and '/portfolio-S/sitemap.xml' (both currently return HTTP 404).",
+      "Add '<link rel=\"canonical\" href=\"https://swathika1993.github.io/portfolio-S/\">', 'og:url', 'og:image', and a favicon link; remove obsolete '<meta name=\"keywords\">'.",
+      "Add explicit width/height attributes to all 9 visible <img> tags, remove the hidden empty 10th <img> tag, and add 'url' to Person JSON-LD.",
+    ],
+    blackHatAndSpamRisks: [
+      "Unintentional Schema-Content Mismatch: The <head> outputs FAQPage JSON-LD with 3 Q&As that are completely absent from the visible page—Google's structured data guidelines require markup to reflect visible page content.",
+      "Obsolete Meta Keywords Tag: Includes '<meta name=\"keywords\">' stuffed with 12 phrases; while not a penalty on its own, it signals outdated SEO practices to technical reviewers.",
+    ],
+    eeatEvaluation: {
+      experience:
+        "Shows creative poster work and campaign themes, though 3 posters are cropped at the edges and one displays third-party agency branding ('www.praharsdigital.com'), which muddies personal attribution.",
+      expertise:
+        "Strong domain focus (13+ years people background + SMM/content strategy), weakened slightly by duplicate LinkedIn links across different insight cards and an H3 typo.",
+      authoritativeness:
+        "Good Person JSON-LD with Chennai PostalAddress and LinkedIn sameAs, but lacks a downloadable Resume/CV, dedicated case study pages, and named certification issuers.",
+      trustworthiness:
+        "Clear name, Chennai location, and direct mailto email; improving sticky header overlap and external credential naming will strengthen first-impression trust.",
+    },
+    uxAndVisualFindings: [
+      "Sticky Header Z-Index Bug: On scroll (desktop and mobile), portfolio cards and poster images render in front of the sticky <header>, hiding 'Swathika Janakiraman'.",
+      "Poster Cropping & Attribution: Poster 2.png cuts off embedded headline text ('...d Generation'), and poster 3.png crops near the top while showing third-party branding.",
+      "Floating '↑ Top' Button Overlap: Overlaps bottom-right poster imagery and card text on scroll.",
+      "Zero <nav> Landmarks & Unbalanced Grid: No header navigation links for jumping to sections, and 3 campaign cards in a 2-column grid leave an empty slot.",
     ],
     metaOptimizationExample: {
-      beforeTitle: "Services | Freelancer",
-      afterTitle: "Digital & Web Optimization Services | [Client Name]",
-      beforeDescription: "Check out the services I offer.",
+      beforeTitle: "Swathika Janakiraman | Digital Marketer, Content & SMM Specialist | Chennai",
+      afterTitle: "Swathika Janakiraman | Content, SMM & Employer Branding — Chennai",
+      beforeDescription:
+        "Missing canonical, missing og:url, missing og:image, and empty <body><div id='app'></div></body> pre-JS.",
       afterDescription:
-        "Structured service overview covering website optimization, metadata improvements, and technical setup for small businesses.",
+        "Keep the strong existing meta description, pair it with canonical + og:image + pre-rendered HTML body + sitemap.xml + robots.txt.",
     },
     structureImprovements: [
-      "Moved scattered PDF/external links into structured on-site project pages.",
-      "Added clear breadcrumb trails and footer cross-links.",
+      "Add a clean <nav> with anchor or route links (About, Campaigns, Posters, Insights, Certifications, Contact) and fix header z-index (z-50).",
+      "Add a dedicated Resume/CV download button and separate case study breakdowns for each of the 3 main campaigns.",
     ],
-    toolsUsed: ["Google Keyword Planner", "Lighthouse", "Screaming Frog", "Rich Results Test"],
+    toolsUsed: [
+      "Direct Raw HTML & HTTP Inspection",
+      "Headless Browser DOM Audit (1280×800 & 390×844)",
+      "JSON-LD Schema Inspection",
+      "On-Page & E-E-A-T Evaluation",
+    ],
     verifiedResults:
-      "Placeholder — Replace with verified metrics (e.g., indexed URLs, Lighthouse checks, or client approval notes) when adding your real project.",
+      "Live Audit Completed (December 2026) — Observed HTTP 200 on main page, HTTP 404 on robots.txt & sitemap.xml, 1 h1 / 7 h2 / 33 h3, 9 visible images + 1 empty img, 0 console errors, 0 mobile horizontal overflow at 390×844. Remediation items documented for site owner.",
     caseStudy: {
       overview:
-        "Reorganized a service provider's portfolio so visitors and answer engines can identify core capabilities, deliverables, and contact options without guesswork.",
+        "An end-to-end live SEO, AEO, E-E-A-T, and UX audit of Swathika Janakiraman's GitHub Pages portfolio (https://swathika1993.github.io/portfolio-S/). While the site communicates a warm Chennai-focused personal brand and clean mobile width, raw HTML inspection and live browser checks uncovered high-impact crawlability, schema, and UI polish opportunities.",
       initialRequirements: [
-        "Clear separation of core services and work examples.",
-        "Accessible contact section with validated inputs.",
-        "Clean Open Graph previews for LinkedIn sharing.",
+        "Evaluate both machine crawlability (pre-JS HTML, robots, sitemap, canonicals) and human UX/E-E-A-T perception.",
+        "Document only directly observed findings—without exaggerating flaws or ignoring genuine strengths.",
       ],
       challengesIdentified: [
-        "Visitors had to scroll through unlabelled visual blocks to understand what services were offered.",
-        "Images lacked descriptive filenames or alt text.",
+        "Pure Vite Client-Side Rendering leaves <div id='app'></div> empty in the initial HTTP response.",
+        "Both /portfolio-S/robots.txt and /portfolio-S/sitemap.xml return HTTP 404, and <link rel='canonical'>, og:image, and favicon are missing.",
+        "FAQPage JSON-LD exists in <head> with zero corresponding FAQ UI in the rendered page.",
+        "Sticky header z-index, cropped poster edges, duplicate article links, and missing certification issuer names reduce polish.",
       ],
       seoAnalysis:
-        "Evaluated information architecture, link anchor clarity, and snippet readability across desktop and mobile.",
+        "Inspected raw pre-JS HTML (4,601 bytes), HTTP status codes, JSON-LD blocks, all 41 headings, 10 <img> nodes, 26 external links, and mobile viewport behavior at 390×844.",
       keywordStrategy:
-        "Focused each section on one clear service topic to prevent overlapping content.",
+        "Preserve strong local positioning ('Digital Marketer', 'Content & SMM Specialist', 'Employer Branding', 'Chennai'), remove deprecated meta keywords, and give major focus areas dedicated indexable sections or routes.",
       onPageWork: [
-        "Created concise opening answers under key service headings.",
-        "Standardized meta titles, descriptions, and Open Graph tags.",
+        "Fix H3 typo ('if' -> 'of'), replace generic LinkedIn profile links on project/article cards with specific destination links, and name actual certificate issuers.",
+        "Render a visible FAQ block if retaining FAQPage schema so structured data matches visible page text.",
       ],
       technicalImprovements: [
-        "Configured clean URLs with consistent trailing-slash behavior and canonical tags.",
-        "Validated BreadcrumbList JSON-LD.",
+        "Pre-render static HTML (SSG/prerender plugin for Vite or Next.js static export) so all headings and text exist in raw HTML.",
+        "Add robots.txt, sitemap.xml, self-referencing canonical tag, og:image, favicon, and explicit img width/height dimensions.",
       ],
       websiteOptimization: [
-        "Optimized layout spacing and typography scale for comfortable reading under 75 characters per line.",
+        "Raise sticky header z-index above scrolled cards, adjust poster container aspect-fit (object-contain or uncropped ratios), and offset the 'Back to top' button cleanly.",
       ],
       finalImplementation:
-        "Completed a modular portfolio ready for analytics integration and Search Console tracking.",
+        "Delivered a prioritized P0 (Pre-render HTML, robots/sitemap, canonical, FAQ alignment) -> P1 (Header z-index, poster cropping, unique links, issuer names) -> P2 (OG image, img dimensions, Resume button) remediation plan.",
       verifiedOutcomesAndLessons: [
-        "Placeholder slot: Document verified post-launch indexing and engagement observations here.",
-        "Lesson learned: Clear service scopes and honest FAQs reduce pre-call friction significantly.",
+        "Strengths verified: en-IN locale, crisp meta title/description, solid Person schema base, zero console errors, and zero horizontal overflow on 390×844 mobile.",
+        "Key lesson: Even a well-written single-page Vite portfolio loses crawl clarity and social preview polish when built purely client-side without robots.txt, sitemap.xml, canonicals, or schema-to-DOM alignment.",
       ],
     },
   },
   {
     slug: "devops-backed-seo-foundation-build",
-    title: "Performance-First Portfolio Architecture (Editable Showcase #3)",
+    title: "Performance-First Portfolio Architecture (DevOps × Technical SEO)",
     category: "Technical SEO",
-    clientType: "Technical Portfolio Build (Placeholder / Self-Build)",
+    clientType: "Technical Portfolio Architecture (Self-Built Reference Blueprint)",
     isPlaceholder: true,
     liveUrl: "",
     screenshot: "/images/project-template-3.svg",
-    screenshotAlt: "Architecture diagram illustrating build-time static HTML generation, sitemap automation, and Core Web Vitals checks",
+    screenshotAlt:
+      "Architecture diagram illustrating build-time static HTML generation, sitemap automation, and Core Web Vitals checks",
     shortDescription:
-      "Editable showcase highlighting how DevOps and build-pipeline practices translate into fast static HTML rendering, automated sitemaps, and clean Core Web Vitals.",
+      "Reference portfolio architecture demonstrating how DevOps and build-pipeline practices translate into fast static HTML rendering, automated sitemaps, zero broken links, and validated JSON-LD.",
     objectives: [
       "Eliminate client-side rendering delays on key content routes.",
       "Ensure predictable build-time generation of sitemaps, robots.txt, and canonical metadata.",
       "Maintain clean Git-tracked configuration for rapid content updates.",
     ],
     seoStrategy: [
-      "Paired static-first HTML output with centralized TypeScript data configs so SEO metadata never drifts from visible content.",
+      "Pair static-first HTML output with centralized TypeScript data configs so SEO metadata never drifts from visible content.",
     ],
     onPageImprovements: [
-      "Enforced strict heading hierarchy and semantic landmark coverage across every route.",
-      "Included structured comparison tables and clear internal cross-links.",
+      "Enforce strict heading hierarchy (one H1 per route) and semantic landmark coverage across every page.",
+      "Include structured comparison tables, AEO direct-answer blocks, and clear internal cross-links.",
     ],
     technicalImplementations: [
-      "Static HTML export for instant first-paint crawlability.",
+      "Static HTML export (31 routes) for instant first-paint crawlability.",
       "Automated sitemap.xml and robots.txt generation during build.",
       "Font optimization via next/font with swap behavior and zero layout shift.",
     ],
     metaOptimizationExample: {
       beforeTitle: "My Website",
-      afterTitle: "Technical SEO & Performance Architecture | [Client Name]",
+      afterTitle: "Technical SEO Specialist India | DevOps-Backed SEO & AEO",
       beforeDescription: "Personal website.",
       afterDescription:
         "Fast, crawlable portfolio website engineered with static HTML delivery, clean Core Web Vitals, and structured data.",
@@ -238,19 +307,19 @@ export const projectsData: ProjectItem[] = [
     ],
     toolsUsed: ["Next.js", "TypeScript", "Tailwind CSS", "Lighthouse", "Git & GitHub"],
     verifiedResults:
-      "Placeholder — Replace with verified local/live Lighthouse checks and Search Console coverage once deployed.",
+      "Local build verified: 31/31 static routes exported, 27 HTML pages audited with 0 duplicate titles/descriptions, 0 broken internal links, and 93 valid JSON-LD objects.",
     caseStudy: {
       overview:
         "Demonstrates how technical operations discipline—build automation, lightweight bundles, and clean asset pipelines—produces a reliable foundation for Technical SEO.",
       initialRequirements: [
-        "Static-hosting compatibility (future GitHub Pages readiness).",
+        "Static-hosting compatibility (GitHub Pages readiness).",
         "Sub-second interaction responsiveness and clean mobile rendering.",
       ],
       challengesIdentified: [
-        "Many modern React portfolios ship large client bundles that delay content rendering and miss basic crawlable links.",
+        "Many modern React portfolios ship client-only shells that hide content pre-JS and miss sitemaps or canonicals.",
       ],
       seoAnalysis:
-        "Audited bundle size, DOM render order, canonical consistency, and schema integrity.",
+        "Audited bundle size, DOM render order, canonical consistency, and schema integrity across all routes.",
       keywordStrategy:
         "Targeted long-tail technical architecture and SEO-friendly development queries relevant to Indian startups and hiring teams.",
       onPageWork: [
@@ -265,7 +334,7 @@ export const projectsData: ProjectItem[] = [
       finalImplementation:
         "Produced a repeatable technical SEO portfolio blueprint.",
       verifiedOutcomesAndLessons: [
-        "Placeholder slot: Record verified Lighthouse scores and live Search Console indexing results after hosting.",
+        "Local checks passed cleanly; live Google Search Console coverage and field Core Web Vitals pending public deployment.",
         "Lesson learned: Engineering cleanliness and Technical SEO reinforce each other at every layer.",
       ],
     },

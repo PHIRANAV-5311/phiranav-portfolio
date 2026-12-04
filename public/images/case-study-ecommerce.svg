@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" fill="none">
+  <defs>
+    <linearGradient id="ecBg" x1="0" y1="0" x2="960" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171717"/>
+      <stop offset="100%" stop-color="#202326"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="560" rx="20" fill="url(#ecBg)"/>
+  <rect x="28" y="28" width="904" height="504" rx="16" fill="#292929" stroke="#383D42" stroke-width="1.5"/>
+  <rect x="28" y="28" width="904" height="52" rx="16" fill="#202326"/>
+  <circle cx="60" cy="54" r="6.5" fill="#FF7733"/>
+  <circle cx="84" cy="54" r="6.5" fill="#F2B35D"/>
+  <circle cx="108" cy="54" r="6.5" fill="#55B987"/>
+  <rect x="148" y="40" width="470" height="28" rx="8" fill="#171717" stroke="#383D42"/>
+  <text x="166" y="59" fill="#B8B8B8" font-family="monospace" font-size="13">Fresh D2C E-Commerce Store Audit • Pre-Launch Scenario</text>
+
+  <rect x="64" y="108" width="264" height="190" rx="14" fill="#171717" stroke="#FF7733" stroke-opacity="0.45"/>
+  <text x="86" y="142" fill="#FF7733" font-family="monospace" font-size="12" font-weight="700">01 / TECHNICAL FLAWS</text>
+  <text x="86" y="176" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Crawl &amp; Index Bloat</text>
+  <text x="86" y="206" fill="#B8B8B8" font-family="system-ui, sans-serif" font-size="13">• Uncanonicalized ?sort= URLs</text>
+  <text x="86" y="230" fill="#B8B8B8" font-family="system-ui, sans-serif" font-size="13">• Heavy unoptimized PNGs</text>
+  <text x="86" y="254" fill="#B8B8B8" font-family="system-ui, sans-serif" font-size="13">• Missing Product/Offer JSON-LD</text>
+
+  <rect x="348" y="108" width="264" height="190" rx="14" fill="#171717" stroke="#F2B35D" stroke-opacity="0.55"/>
+  <text x="370" y="142" fill="#F2B35D" font-family="monospace" font-size="12" font-weight="700">02 / BLACK-HAT RISKS</text>
+  <text x="370" y="176" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Spam Policy Traps</text>
+  <text x="370" y="206" fill="#B8B8B8" font-family="system-ui, sans-serif" font-size="13">• Fake 5-star review schema</text>
+  <text x="370" y="230" fill="#B8B8B8" font-family="system-ui, sans-serif" font-size="13">• Doorway city landing pages</text>
+  <text x="370" y="254" fill="#B8B8B8" font-family="system-ui, sans-serif" font-size="13">• Paid PBN / toxic link blasts</text>
+
+  <rect x="632" y="108" width="264" height="190" rx="14" fill="#171717" stroke="#55B987" stroke-opacity="0.5"/>
+  <text x="654" y="142" fill="#55B987" font-family="monospace" font-size="12" font-weight="700">03 / E-E-A-T GAPS</text>
+  <text x="654" y="176" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Trust &amp; Transparency</text>
+  <text x="654" y="206" fill="#B8B8B8" font-family="system-ui, sans-serif" font-size="13">• Missing Return/Refund policy</text>
+  <text x="654" y="230" fill="#B8B8B8" font-family="system-ui, sans-serif" font-size="13">• No founder/GST contact proof</text>
+  <text x="654" y="254" fill="#B8B8B8" font-family="system-ui, sans-serif" font-size="13">• Copied supplier descriptions</text>
+
+  <rect x="64" y="324" width="832" height="172" rx="14" fill="#202326" stroke="#383D42"/>
+  <text x="92" y="366" fill="#FF7733" font-family="monospace" font-size="14">REMEDIATION BLUEPRINT (ILLUSTRATIVE AUDIT SCENARIO)</text>
+  <text x="92" y="404" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="15">Clean canonical rules + authentic product photography + transparent store policies +</text>
+  <text x="92" y="432" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="15">policy-compliant Product schema + ethical Indian D2C category architecture.</text>
+  <text x="92" y="468" fill="#858585" font-family="monospace" font-size="12">Honest Diagnostic Model — Zero fabricated revenue, traffic, or ranking claims</text>
+</svg>

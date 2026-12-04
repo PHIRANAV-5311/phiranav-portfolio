@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" fill="none">
+  <defs>
+    <linearGradient id="swBg" x1="0" y1="0" x2="960" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171717"/>
+      <stop offset="100%" stop-color="#202326"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="560" rx="20" fill="url(#swBg)"/>
+  <rect x="28" y="28" width="904" height="504" rx="16" fill="#292929" stroke="#383D42" stroke-width="1.5"/>
+  <rect x="28" y="28" width="904" height="52" rx="16" fill="#202326"/>
+  <circle cx="60" cy="54" r="6.5" fill="#FF7733"/>
+  <circle cx="84" cy="54" r="6.5" fill="#F2B35D"/>
+  <circle cx="108" cy="54" r="6.5" fill="#55B987"/>
+  <rect x="148" y="40" width="520" height="28" rx="8" fill="#171717" stroke="#383D42"/>
+  <text x="166" y="59" fill="#F2A36B" font-family="monospace" font-size="13">https://swathika1993.github.io/portfolio-S/</text>
+
+  <rect x="64" y="108" width="404" height="196" rx="14" fill="#171717" stroke="#383D42"/>
+  <text x="90" y="144" fill="#FF7733" font-family="monospace" font-size="13" font-weight="700">OBSERVED RAW HTML &amp; CRAWL AUDIT</text>
+  <text x="90" y="180" fill="#F5F5F5" font-family="monospace" font-size="13">Body Pre-JS:   &lt;div id="app"&gt;&lt;/div&gt; (CSR)</text>
+  <text x="90" y="208" fill="#F2B35D" font-family="monospace" font-size="13">robots.txt:    HTTP 404 (Missing)</text>
+  <text x="90" y="236" fill="#F2B35D" font-family="monospace" font-size="13">sitemap.xml:   HTTP 404 (Missing)</text>
+  <text x="90" y="264" fill="#F2B35D" font-family="monospace" font-size="13">Canonical/OG:  No canonical, no og:image</text>
+
+  <rect x="492" y="108" width="404" height="196" rx="14" fill="#171717" stroke="#383D42"/>
+  <text x="518" y="144" fill="#55B987" font-family="monospace" font-size="13" font-weight="700">RENDERED DOM, AEO &amp; UX FINDINGS</text>
+  <text x="518" y="180" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="13">• FAQPage JSON-LD has no visible FAQ UI</text>
+  <text x="518" y="208" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="13">• 0 &lt;nav&gt; / internal routes; generic links</text>
+  <text x="518" y="236" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="13">• Sticky header z-index &amp; poster cropping</text>
+  <text x="518" y="264" fill="#55B987" font-family="system-ui, sans-serif" font-size="13">• Strong en-IN locale &amp; Person schema base</text>
+
+  <rect x="64" y="328" width="832" height="168" rx="14" fill="#202326" stroke="#383D42"/>
+  <text x="92" y="368" fill="#FF7733" font-family="monospace" font-size="14">LIVE PERSONAL PORTFOLIO AUDIT — SWATHIKA JANAKIRAMAN (CHENNAI)</text>
+  <text x="92" y="404" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="15">1 h1, 7 h2, 33 h3, 9 visible images (missing width/height attrs), 26 external links audited.</text>
+  <text x="92" y="434" fill="#B8B8B8" font-family="system-ui, sans-serif" font-size="14">Action plan: Pre-render SSR/SSG HTML, add robots.txt &amp; sitemap.xml, align visible FAQ, fix z-index.</text>
+  <text x="92" y="468" fill="#858585" font-family="monospace" font-size="12">Directly observed live audit findings — Zero fabricated traffic or ranking metrics</text>
+</svg>

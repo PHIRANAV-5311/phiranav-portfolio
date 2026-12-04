@@ -64,18 +64,17 @@ export default function AboutPage() {
         </div>
 
         <aside className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 lg:col-span-4">
-          <img
-            src={siteConfig.profileImage}
-            alt={siteConfig.profileImageAlt}
-            width={480}
-            height={520}
-            className="h-auto w-full rounded-xl border border-[var(--border-subtle)] object-cover"
-          />
-          <h2 className="mt-4 font-display text-lg font-bold text-[var(--ink-primary)]">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
+            Profile Summary
+          </p>
+          <h2 className="mt-2 font-display text-xl font-bold text-[var(--ink-primary)]">
             {siteConfig.name}
           </h2>
-          <p className="text-xs font-medium text-[var(--accent-primary)]">{siteConfig.roleTitle}</p>
-          <p className="mt-3 text-sm text-[var(--ink-secondary)]">
+          <p className="mt-1 text-xs font-medium text-[var(--accent-primary)]">{siteConfig.roleTitle}</p>
+          <p className="mt-2 font-mono text-xs text-[var(--ink-muted)]">
+            Target Market: {siteConfig.location.country} • English SEO &amp; AEO
+          </p>
+          <p className="mt-4 border-t border-[var(--divider-subtle)] pt-4 text-sm text-[var(--ink-secondary)]">
             {siteConfig.contact.availabilityNote}
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">

@@ -6,7 +6,12 @@ import { ExternalLink, FileText, Info } from "lucide-react";
 import { projectsData } from "@/data/projects";
 import { useNudgePanelTransition } from "@/components/MotionEffects";
 
-const categories = ["All", "Portfolio Build", "Technical SEO", "On-Page & AEO"] as const;
+const categories = [
+  "All",
+  "E-Commerce SEO Audit",
+  "Personal Portfolio Audit",
+  "Technical SEO",
+] as const;
 
 export function ProjectsShowcase() {
   const [selectedCategory, setSelectedCategory] = useState<(typeof categories)[number]>("All");
@@ -65,10 +70,14 @@ export function ProjectsShowcase() {
                   <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-primary)]">
                     {project.category}
                   </span>
-                  {project.isPlaceholder && (
+                  {project.isPlaceholder ? (
                     <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
                       <Info className="h-3 w-3 text-[var(--accent-primary)]" aria-hidden="true" />
-                      Editable Template
+                      Illustrative Audit
+                    </span>
+                  ) : (
+                    <span className="rounded-full border border-[var(--accent-signal)]/40 bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent-signal)]">
+                      Live Site Audit
                     </span>
                   )}
                 </div>
