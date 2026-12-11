@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AlertCircle, CheckCircle2, Copy, Mail, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Copy, Mail, MessageSquare, Send } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
 interface FormState {
@@ -45,6 +45,25 @@ export function ContactForm() {
     return next;
   };
 
+  const mailtoHref = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
+    form.subject.trim() || "SEO / Portfolio Inquiry"
+  )}&body=${encodeURIComponent(
+    `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
+  )}`;
+
+  const whatsappText = [
+    form.name.trim() ? `Hi Phiranav, I'm ${form.name.trim()}.` : "Hi Phiranav,",
+    form.email.trim() ? `Email: ${form.email.trim()}` : "",
+    form.subject.trim() ? `Subject: ${form.subject.trim()}` : "",
+    form.message.trim(),
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const whatsappHref = `https://wa.me/${siteConfig.contact.whatsappNumber}${
+    whatsappText ? `?text=${encodeURIComponent(whatsappText)}` : ""
+  }`;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors = validate();
@@ -52,9 +71,10 @@ export function ContactForm() {
     if (Object.keys(nextErrors).length > 0) return;
 
     if (!hasEndpoint) {
-      setStatus("unconfigured");
+      window.location.href = mailtoHref;
+      setStatus("sent");
       setStatusMessage(
-        "No external form endpoint (NEXT_PUBLIC_CONTACT_ENDPOINT) is configured yet. Use the direct email button below or configure Formspree/Web3Forms in .env.local."
+        `Draft prepared for ${siteConfig.contact.email}. If your email app did not open automatically, use Copy Email or WhatsApp below.`
       );
       return;
     }
@@ -82,12 +102,6 @@ export function ContactForm() {
     }
   };
 
-  const mailtoHref = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
-    form.subject || "SEO / Portfolio Inquiry"
-  )}&body=${encodeURIComponent(
-    `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
-  )}`;
-
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(siteConfig.contact.email);
@@ -100,23 +114,16 @@ export function ContactForm() {
 
   return (
     <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
-      {!hasEndpoint && (
-        <div
-          role="note"
-          className="mb-6 flex items-start gap-3 rounded-xl border border-amber-300/70 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200"
-        >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <div>
-            <p className="font-semibold">Form Endpoint Not Configured Yet</p>
-            <p className="mt-0.5 text-xs leading-relaxed">
-              This form validates all fields locally, and sends live submissions once{" "}
-              <code className="font-mono">NEXT_PUBLIC_CONTACT_ENDPOINT</code> is set in{" "}
-              <code className="font-mono">.env.local</code>. Until then, you can also open a
-              pre-filled email directly.
-            </p>
-          </div>
-        </div>
-      )}
+      <div className="mb-6">
+        <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+          {hasEndpoint ? "Send an Inquiry" : "Direct Inquiry Composer"}
+        </h2>
+        <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          {hasEndpoint
+            ? "Share your website URL, goals, or role details below."
+            : "Draft your message below to open a pre-filled email or WhatsApp message directly."}
+        </p>
+      </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <div className="grid gap-5 sm:grid-cols-2">
@@ -230,22 +237,46 @@ export function ContactForm() {
         )}
 
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="submit"
-            disabled={status === "submitting"}
-            className="btn-primary-glow inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
-          >
-            <Send className="h-4 w-4" aria-hidden="true" />
-            {status === "submitting" ? "Sending..." : "Send Inquiry"}
-          </button>
+          {hasEndpoint ? (
+            <>
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="btn-primary-glow inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+              >
+                <Send className="h-4 w-4" aria-hidden="true" />
+                {status === "submitting" ? "Sending..." : "Send Inquiry"}
+              </button>
 
-          <a
-            href={mailtoHref}
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-muted)]"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            Open in Email App
-          </a>
+              <a
+                href={mailtoHref}
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-muted)]"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Open in Email App
+              </a>
+            </>
+          ) : (
+            <>
+              <button
+                type="submit"
+                className="btn-primary-glow inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Send via Email App
+              </button>
+
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-muted)]"
+              >
+                <MessageSquare className="h-4 w-4 text-[var(--accent-signal)]" aria-hidden="true" />
+                Send via WhatsApp
+              </a>
+            </>
+          )}
 
           <button
             type="button"
