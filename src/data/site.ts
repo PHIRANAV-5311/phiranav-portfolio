@@ -14,8 +14,8 @@ export const siteConfig = {
   roleTitle: "SEO & Digital Marketing Fresher | Technical SEO | On-Page SEO | AEO & GEO",
   careerObjective:
     "Computer Science graduate seeking an entry-level opportunity in SEO and Digital Marketing. Possesses foundational knowledge of on-page, off-page and technical SEO, keyword research and content optimisation, along with introductory understanding of Answer Engine Optimisation (AEO) and Generative Engine Optimisation (GEO). Eager to learn, gain hands-on experience and contribute to improving website visibility through ethical, data-informed digital marketing practices.",
-  usp: "I combine Computer Science and technical DevOps knowledge with SEO strategies to build fast, search-engine-friendly websites that improve online visibility and support business growth.",
-  differentiator: "Technical Expertise Meets Search Engine Optimization.",
+  usp: "I combine Computer Science fundamentals with ethical SEO strategies to build fast, crawlable websites that improve organic visibility and support business growth.",
+  differentiator: "Computer Science Discipline Meets Search Engine Optimization.",
   location: {
     locality: "Kavindapadi, Bhavani Taluk, Erode",
     region: "Tamil Nadu",
@@ -64,12 +64,12 @@ export const siteConfig = {
     bingVerification: process.env.NEXT_PUBLIC_BING_VERIFICATION || "",
   },
   hero: {
-    eyebrowLabel: "SEO & DIGITAL MARKETING SPECIALIST",
+    eyebrowLabel: "SEO & DIGITAL MARKETING FRESHER",
     primaryHeadline: "Think Technical.",
     highlightedHeadline: "Rank Smarter.",
     alternativeHeadline: "Helping Businesses Grow Online Through Smart SEO Strategies",
     description:
-      "Computer Science graduate with a technical DevOps mindset—combining On-Page SEO, Technical SEO, AEO & GEO fundamentals, and clean web architecture to help websites improve their search visibility.",
+      "Computer Science graduate focused on SEO and Digital Marketing—combining On-Page SEO, Technical SEO, AEO & GEO fundamentals, and clean web architecture to improve search visibility.",
     skillsSummary:
       "Technical SEO • On-Page SEO • Off-Page SEO • AEO & GEO • Google Ads Fundamentals",
     primaryCta: { label: "Explore My Work", href: "/projects" },
@@ -89,7 +89,7 @@ export const siteConfig = {
     {
       title: "Computer Science & Technical Foundation",
       description:
-        "B.Sc. Computer Science background paired with Linux, Git, and deployment knowledge helps diagnose crawlability, status codes, and Core Web Vitals bottlenecks at the root.",
+        "B.Sc. Computer Science background paired with practical web architecture knowledge helps diagnose crawlability, status codes, and Core Web Vitals bottlenecks at the root.",
     },
     {
       title: "SEO-First Site Architecture",

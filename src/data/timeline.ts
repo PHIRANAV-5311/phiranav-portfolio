@@ -26,10 +26,10 @@ export const careerTimeline: TimelineStage[] = [
     title: "B.Sc. Computer Science – Distance Education",
     editablePeriod: "2021 – 2024",
     summary:
-      "Graduated with a B.Sc. in Computer Science from Alagappa University, building core technical understanding of programming, web structures, systems, and DevOps-aligned operations.",
+      "Graduated with a B.Sc. in Computer Science from Alagappa University, building core technical understanding of programming, web structures, and systems.",
     keyTakeaways: [
       "Institution: Alagappa University.",
-      "Developed practical familiarity with HTML/web architecture, Git/GitHub, Linux, and technical troubleshooting.",
+      "Developed practical familiarity with HTML/CSS web architecture, Git/GitHub, and technical troubleshooting.",
     ],
   },
   {
@@ -52,7 +52,7 @@ export const careerTimeline: TimelineStage[] = [
     summary:
       "Studied keyword research, search intent analysis, meta optimization, crawlability, XML sitemaps, robots.txt, backlink fundamentals, Google Ads basics, and Answer/Generative Engine Optimization.",
     keyTakeaways: [
-      "Connected Computer Science & DevOps technical thinking directly to Technical SEO and Core Web Vitals.",
+      "Connected Computer Science technical thinking directly to Technical SEO and Core Web Vitals.",
       "Adopted ethical, data-informed SEO practices with zero black-hat shortcuts.",
     ],
   },
@@ -88,7 +88,7 @@ export const careerTimeline: TimelineStage[] = [
     summary:
       "Based in Kavindapadi, Erode, Tamil Nadu—actively seeking an entry-level SEO / Digital Marketing role in India and taking on hands-on website SEO audits.",
     keyTakeaways: [
-      "Bringing Computer Science + DevOps technical depth to Technical SEO, On-Page SEO, AEO/GEO, and search-ready web builds.",
+      "Bringing Computer Science technical clarity to Technical SEO, On-Page SEO, AEO/GEO, and search-ready web builds.",
       "Committed to continuous hands-on learning and transparent measurement.",
     ],
   },

@@ -6,9 +6,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata = buildPageMetadata({
-  title: "About Me | From DevOps Infrastructure to Technical SEO",
+  title: "About Me | Computer Science Graduate in SEO & Digital Marketing",
   description:
-    "Discover how a DevOps technical background strengthens website architecture, Core Web Vitals, crawlability, and modern SEO & AEO strategy in India.",
+    "Discover how a B.Sc. Computer Science background strengthens website architecture, Core Web Vitals, crawlability, and ethical SEO & AEO execution in India.",
   path: "/about",
   type: "profile",
 });
@@ -43,9 +43,9 @@ export default function AboutPage() {
               focusing full-time on Digital Marketing and Search Engine Optimization.
             </p>
             <p>
-              My technical foundation in computer science, Linux, Git/GitHub, and web deployment
-              gives me a practical edge in Technical SEO: understanding HTTP response codes,
-              client-side vs. static rendering, Core Web Vitals, and clean HTML structure makes it
+              My foundation in Computer Science, semantic HTML/CSS, and modern web builds gives me
+              a practical edge in Technical SEO: understanding HTTP response codes, client-side
+              vs. static rendering, Core Web Vitals, and clean HTML structure makes it
               straightforward to spot why websites lose crawl efficiency or fail speed checks.
             </p>
             <p>
@@ -139,16 +139,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* How DevOps & SEO Complement Each Other */}
-      <section aria-labelledby="devops-seo-bridge" className="mt-16">
+      {/* How Computer Science & Technical SEO Complement Each Other */}
+      <section aria-labelledby="cs-seo-bridge" className="mt-16">
         <h2
-          id="devops-seo-bridge"
+          id="cs-seo-bridge"
           className="font-display text-2xl font-bold text-[var(--ink-primary)]"
         >
-          How DevOps and Technical SEO Complement Each Other
+          How Computer Science Fundamentals Support Technical SEO
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-[var(--ink-secondary)]">
-          Each technical operations habit translates directly into cleaner search engine
+          Each foundational web engineering concept translates directly into cleaner search engine
           crawlability and stronger user experience.
         </p>
 
@@ -157,7 +157,7 @@ export default function AboutPage() {
             <thead>
               <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-muted)]">
                 <th className="px-5 py-3.5 font-display font-semibold text-[var(--ink-primary)]">
-                  DevOps / Technical Concept
+                  Web &amp; CS Fundamental
                 </th>
                 <th className="px-5 py-3.5 font-display font-semibold text-[var(--ink-primary)]">
                   Direct Impact on SEO &amp; AEO
@@ -183,7 +183,7 @@ export default function AboutPage() {
               </tr>
               <tr>
                 <td className="px-5 py-3.5 font-medium text-[var(--ink-primary)]">
-                  Git &amp; CI/CD Release Hygiene
+                  Clean Version Control &amp; Release Checks
                 </td>
                 <td className="px-5 py-3.5 text-[var(--ink-secondary)]">
                   Prevents accidental staging noindex leaks, broken robots.txt rules, or missing canonicals.
@@ -211,8 +211,8 @@ export default function AboutPage() {
           Career Journey &amp; Transition Timeline
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-[var(--ink-secondary)]">
-          A step-by-step progression from DevOps infrastructure learning to hands-on Technical SEO,
-          portfolio builds, and AEO.
+          A step-by-step progression from Computer Science foundations to hands-on Technical SEO,
+          portfolio builds, live website audits, and AEO.
         </p>
 
         <ol className="mt-8 space-y-5">

@@ -6,7 +6,7 @@ export interface ServiceOffering {
   tagline: string;
   aeoSummary: string;
   idealFor: string;
-  devopsAdvantage: string;
+  technicalApproach: string;
   deliverables: string[];
   auditChecklist: string[];
   faqs: { question: string; answer: string }[];
@@ -26,12 +26,12 @@ export const servicesData: ServiceOffering[] = [
     title: "Technical SEO",
     shortTitle: "Technical SEO",
     experienceTier: "Practical Delivery Experience",
-    tagline: "Crawlability, indexation clarity, Core Web Vitals, and structured data rooted in DevOps discipline.",
+    tagline: "Crawlability, indexation clarity, Core Web Vitals, and structured data diagnostics.",
     aeoSummary:
-      "Technical SEO ensures search engine crawlers can access, render, and index your website without friction. Combining technical operations knowledge with SEO auditing resolves speed, sitemap, canonical, and schema bottlenecks before they limit organic visibility.",
+      "Technical SEO ensures search engine crawlers can access, render, and index your website without friction. Combining Computer Science fundamentals with structured SEO auditing resolves speed, sitemap, canonical, and schema bottlenecks before they limit organic visibility.",
     idealFor: "Indian startups, service businesses, and portfolio sites experiencing slow load times, indexing gaps, or post-launch technical issues.",
-    devopsAdvantage:
-      "Background in Linux, HTTP behavior, Git deployments, and asset delivery helps diagnose root infrastructure causes instead of exporting generic automated checklists.",
+    technicalApproach:
+      "Computer Science fundamentals and practical understanding of HTTP behavior, rendering, and asset delivery help diagnose root technical causes instead of exporting generic automated checklists.",
     deliverables: [
       "Technical website audit covering crawlability and indexability",
       "XML sitemap and robots.txt verification & optimization",
@@ -69,7 +69,7 @@ export const servicesData: ServiceOffering[] = [
     aeoSummary:
       "On-Page SEO optimizes each page's titles, meta descriptions, headings, content hierarchy, images, and internal links so search engines and visitors understand the exact topic and search intent without keyword stuffing.",
     idealFor: "Businesses and professionals whose service pages or articles exist online but lack clear keyword focus, structured headings, or compelling search snippets.",
-    devopsAdvantage:
+    technicalApproach:
       "Familiarity with componentized templates and HTML structure ensures metadata, headings, and internal link patterns stay consistent across every route.",
     deliverables: [
       "Unique SEO title tag and meta description optimization",
@@ -107,8 +107,8 @@ export const servicesData: ServiceOffering[] = [
     aeoSummary:
       "SEO-friendly website development builds clean HTML structure, fast Core Web Vitals, mobile-first layouts, metadata systems, sitemaps, and schema markup directly into the codebase rather than bolting SEO on after launch.",
     idealFor: "Founders, independent professionals, and small businesses in India needing a portfolio or service website that is fast, maintainable, and search-ready.",
-    devopsAdvantage:
-      "Combines modern Next.js/TypeScript static-friendly architecture with clean Git workflows, predictable asset loading, and deployment readiness.",
+    technicalApproach:
+      "Combines static-friendly Next.js and semantic HTML architecture with predictable asset loading and clean search-ready structure.",
     deliverables: [
       "Search-engine-friendly URL and page architecture",
       "Responsive mobile-first UI with accessible semantic HTML",
@@ -145,8 +145,8 @@ export const servicesData: ServiceOffering[] = [
     aeoSummary:
       "Off-Page SEO strengthens a website's external trust through competitor backlink research, clean brand mentions, relevant directory and profile consistency, and shareable resources—strictly avoiding paid link schemes or automated spam.",
     idealFor: "Growing sites that have solid on-page and technical foundations and want a clean, ethical roadmap to build credible external citations.",
-    devopsAdvantage:
-      "Analytical, documentation-first approach to auditing referring domains, verifying link health, and building shareable technical resources others naturally cite.",
+    technicalApproach:
+      "Analytical, documentation-first approach to auditing referring domains, verifying link health, and building shareable SEO resources others naturally cite.",
     deliverables: [
       "Competitor backlink and referring-domain research",
       "Current link profile evaluation and hygiene review",
@@ -175,7 +175,7 @@ export const servicesData: ServiceOffering[] = [
     aeoSummary:
       "Google Search Ads capture high-intent queries immediately while organic SEO compounds. Effective campaign setup pairs structured keyword targeting and clear ad copy with fast, conversion-ready landing pages.",
     idealFor: "Indian small businesses and startups testing search demand or launching new services who want clean campaign structure and better landing page speed.",
-    devopsAdvantage:
+    technicalApproach:
       "Technical landing page optimization (fast LCP, clean GA4/GTM tracking readiness, low friction) directly supports Quality Score and ad relevance.",
     deliverables: [
       "Search campaign and ad-group structure blueprint",

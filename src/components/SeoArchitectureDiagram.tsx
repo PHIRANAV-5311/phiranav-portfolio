@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Layers, Search, Server, Sparkles } from "lucide-react";
 
 interface ArchitectureLayer {
-  id: "devops" | "technical" | "aeo";
+  id: "foundation" | "technical" | "aeo";
   label: string;
   title: string;
   summary: string;
@@ -13,11 +13,11 @@ interface ArchitectureLayer {
 
 const layers: ArchitectureLayer[] = [
   {
-    id: "devops",
+    id: "foundation",
     label: "Layer 01",
-    title: "DevOps & Infrastructure",
-    summary: "Fast server response, clean builds, HTTPS, caching headers, and lightweight asset delivery.",
-    signals: ["TTFB & Caching", "Static HTML Export", "Zero Console Errors"],
+    title: "Web Architecture & Speed",
+    summary: "Clean static HTML delivery, fast server response, responsive layouts, and lightweight assets.",
+    signals: ["Semantic HTML5", "Fast TTFB & Mobile Load", "Zero Console Errors"],
   },
   {
     id: "technical",
@@ -44,10 +44,10 @@ export function SeoArchitectureDiagram() {
       <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
         <div>
           <p className="font-display text-sm font-semibold text-[var(--ink-primary)]">
-            DevOps to Search Visibility Stack
+            SEO &amp; AEO Visibility Stack
           </p>
           <p className="text-xs text-[var(--ink-secondary)]">
-            Select a layer to inspect how infrastructure supports SEO &amp; AEO
+            Select a layer to inspect how clean web structure supports SEO &amp; AEO
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-medium text-[var(--accent-primary)]">
@@ -60,7 +60,7 @@ export function SeoArchitectureDiagram() {
         {layers.map((layer) => {
           const selected = layer.id === activeId;
           const Icon =
-            layer.id === "devops" ? Server : layer.id === "technical" ? Layers : Search;
+            layer.id === "foundation" ? Server : layer.id === "technical" ? Layers : Search;
 
           return (
             <button

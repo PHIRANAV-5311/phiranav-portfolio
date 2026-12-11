@@ -17,8 +17,8 @@ export interface SkillCategory {
 
 export interface ToolItem {
   name: string;
-  category: "SEO and Analytics" | "Digital Marketing & CMS" | "Development and DevOps";
-  level: "Experienced" | "Familiar" | "Currently Learning";
+  category: "SEO and Analytics" | "Digital Marketing & CMS" | "Web & SEO Implementation";
+  level: ExperienceLevel;
   purpose: string;
 }
 
@@ -159,17 +159,17 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: "technical-and-professional",
-    title: "DevOps, CS & Professional Skills",
-    subtitle: "Computer Science, Documentation & Analytical Rigor",
+    title: "Web Foundations & Professional Skills",
+    subtitle: "Computer Science, Website Basics, Analytics & Documentation",
     summary:
-      "Technical foundation from B.Sc. Computer Science & DevOps workflows paired with analytical thinking, visualization, and documentation.",
+      "Technical foundation from B.Sc. Computer Science paired with website basics, data visualisation, analytical thinking, and documentation.",
     skills: [
       {
-        name: "Git, GitHub, Linux & Deployment Fundamentals",
+        name: "Website Structure, HTML/CSS & GitHub Pages",
         description:
-          "Managing version-controlled static builds, GitHub Pages deployments, and HTTP/DNS basics.",
+          "Managing clean semantic HTML/CSS structure, version-controlled portfolio builds, and GitHub Pages hosting.",
         level: "Practical Experience",
-        tools: ["Git", "GitHub", "Linux", "Next.js / Vite"],
+        tools: ["HTML / CSS", "Next.js", "GitHub Pages"],
       },
       {
         name: "Analytical Thinking & Data Visualisation",
@@ -218,13 +218,13 @@ export const toolsShowcase: ToolItem[] = [
   {
     name: "Google PageSpeed Insights / Lighthouse",
     category: "SEO and Analytics",
-    level: "Experienced",
+    level: "Practical Experience",
     purpose: "Diagnosing Core Web Vitals (LCP, INP, CLS), SEO metadata, and mobile performance.",
   },
   {
     name: "Google Trends",
     category: "SEO and Analytics",
-    level: "Experienced",
+    level: "Familiar",
     purpose: "Comparing topic seasonality and regional search interest across India.",
   },
   // Digital Marketing & CMS
@@ -240,23 +240,17 @@ export const toolsShowcase: ToolItem[] = [
     level: "Currently Learning",
     purpose: "Theoretical knowledge of content management, permalinks, and on-page SEO setup.",
   },
-  // Development and DevOps
+  // Web & SEO Implementation
   {
     name: "Git & GitHub",
-    category: "Development and DevOps",
-    level: "Experienced",
+    category: "Web & SEO Implementation",
+    level: "Practical Experience",
     purpose: "Version control, clean code workflows, and GitHub Pages portfolio deployments.",
   },
   {
-    name: "HTML, CSS, Next.js & Vite",
-    category: "Development and DevOps",
-    level: "Experienced",
+    name: "HTML, CSS & Next.js",
+    category: "Web & SEO Implementation",
+    level: "Practical Experience",
     purpose: "Building semantic, responsive, search-friendly static and modern web portfolios.",
-  },
-  {
-    name: "Linux & Docker Fundamentals",
-    category: "Development and DevOps",
-    level: "Familiar",
-    purpose: "Understanding server environments, HTTP responses, and deployment fundamentals.",
   },
 ];

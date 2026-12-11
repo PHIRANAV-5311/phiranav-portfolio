@@ -26,9 +26,9 @@ import { SeoProcessTimeline } from "@/components/SeoProcessTimeline";
 import { AeoFaqSection } from "@/components/AeoFaqSection";
 
 export const metadata = buildPageMetadata({
-  title: "Technical SEO Specialist India | DevOps-Backed SEO & AEO",
+  title: "SEO & Digital Marketing Portfolio India | Technical SEO & AEO",
   description:
-    "Emerging Technical SEO, On-Page SEO & Google Ads Specialist in India with a DevOps background. Fast, crawlable websites built for search and AI visibility.",
+    "Computer Science graduate focused on Technical SEO, On-Page SEO, Off-Page SEO, AEO & GEO in India. Fast, crawlable websites built for search visibility.",
   path: "/",
 });
 
@@ -147,7 +147,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* About Me Preview (Editorial + DevOps-to-SEO Pillars) */}
+      {/* About Me Preview (Editorial + SEO Foundations Pillars) */}
       <section aria-labelledby="about-preview-heading" className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <StagedReveal className="grid gap-10 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
@@ -163,9 +163,9 @@ export default function HomePage() {
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[var(--ink-secondary)]">
                 As a B.Sc. Computer Science graduate from Erode, Tamil Nadu, I pair technical
-                knowledge of web architecture, Linux/Git workflows, and rendering behavior with
-                foundational On-Page, Technical, Off-Page SEO, and AEO &amp; GEO practices—focused
-                on building fast, crawlable websites through ethical, data-informed execution.
+                understanding of web architecture and rendering behavior with foundational On-Page,
+                Technical, Off-Page SEO, and AEO &amp; GEO practices—focused on building fast,
+                crawlable websites through ethical, data-informed execution.
               </p>
 
               <p className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 text-sm leading-relaxed text-[var(--ink-primary)]">
@@ -201,8 +201,8 @@ export default function HomePage() {
                 },
                 {
                   icon: Code2,
-                  title: "Deployment Discipline",
-                  text: "Git workflows and release checks that prevent SEO regressions.",
+                  title: "Search-Friendly Code",
+                  text: "Clean semantic HTML, metadata hygiene, and structured JSON-LD.",
                 },
               ].map((item) => (
                 <div
@@ -241,8 +241,8 @@ export default function HomePage() {
                 Core SEO, Marketing &amp; Technical Capabilities
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-[var(--ink-secondary)]">
-                Transparent experience labels across SEO, Google Ads, and DevOps foundations—zero
-                invented proficiency percentages.
+                Transparent experience labels across On-Page SEO, Technical SEO, Off-Page SEO, AEO
+                &amp; GEO, and SEO tooling—zero invented proficiency percentages.
               </p>
             </div>
             <Link
@@ -518,8 +518,8 @@ export default function HomePage() {
               Why Work With Me
             </h2>
             <p className="mt-2 text-base text-[var(--ink-secondary)]">
-              Technical operations rigor combined with honest communication and structured SEO
-              implementation.
+              Analytical Computer Science rigor combined with honest communication and structured
+              SEO implementation.
             </p>
           </div>
 
@@ -559,9 +559,9 @@ export default function HomePage() {
               <span className="text-burnt-gradient">Gets Found.</span>
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm text-[#B8B8B8] sm:text-base">
-              Looking for a Technical SEO audit, an SEO-friendly portfolio website, or an emerging
-              SEO specialist for your Indian startup or digital marketing team? Let&apos;s talk
-              through your site structure and search goals.
+              Looking for a Technical SEO audit, an SEO-friendly portfolio website, or a dedicated
+              SEO &amp; Digital Marketing fresher for your team? Let&apos;s talk through your site
+              structure and search goals.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3.5">
               <Link

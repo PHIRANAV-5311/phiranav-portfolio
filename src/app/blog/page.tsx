@@ -6,7 +6,7 @@ import { BlogExplorer } from "@/components/BlogExplorer";
 export const metadata = buildPageMetadata({
   title: "SEO, Technical Audits & AEO Insights India",
   description:
-    "Original, practical guides covering Technical SEO, DevOps-to-SEO workflows, On-Page SEO, Website Optimization, and Answer Engine Optimization (AEO).",
+    "Original, practical guides covering Technical SEO, Website Audits, On-Page SEO, Website Optimization, and Answer Engine Optimization (AEO).",
   path: "/blog",
 });
 

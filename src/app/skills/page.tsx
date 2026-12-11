@@ -5,9 +5,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { SkillsExplorer } from "@/components/SkillsExplorer";
 
 export const metadata = buildPageMetadata({
-  title: "SEO, Google Ads & DevOps Skills | Tools & Capabilities",
+  title: "SEO, AEO & Digital Marketing Skills | Tools & Capabilities",
   description:
-    "Explore practical On-Page SEO, Technical SEO, Off-Page SEO, Google Ads, and DevOps skills—with honest experience labels and editable tool cards.",
+    "Explore On-Page SEO, Technical SEO, Off-Page SEO, AEO & GEO, Google Ads basics, and SEO tools—with honest experience labels and editable tool cards.",
   path: "/skills",
 });
 

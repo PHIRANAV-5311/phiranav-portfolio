@@ -98,10 +98,10 @@ export default async function ServiceDetailPage({
 
         <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-            DevOps Advantage &amp; Verification Checks
+            Technical SEO Approach &amp; Verification Checks
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-            {service.devopsAdvantage}
+            {service.technicalApproach}
           </p>
           <h3 className="mt-5 font-display text-sm font-bold text-[var(--ink-primary)]">
             Verification Checklist

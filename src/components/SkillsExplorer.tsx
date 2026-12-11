@@ -13,8 +13,8 @@ const badgeStyles: Record<ExperienceLevel, string> = {
     "bg-transparent text-[var(--ink-secondary)] border-[var(--border-subtle)]",
 };
 
-const toolLevelStyles: Record<"Experienced" | "Familiar" | "Currently Learning", string> = {
-  Experienced: badgeStyles["Practical Experience"],
+const toolLevelStyles: Record<ExperienceLevel, string> = {
+  "Practical Experience": badgeStyles["Practical Experience"],
   Familiar: badgeStyles["Familiar"],
   "Currently Learning": badgeStyles["Currently Learning"],
 };
@@ -31,7 +31,7 @@ export function SkillsExplorer() {
     "All",
     "SEO and Analytics",
     "Digital Marketing & CMS",
-    "Development and DevOps",
+    "Web & SEO Implementation",
   ] as const;
 
   const filteredTools =
@@ -117,7 +117,7 @@ export function SkillsExplorer() {
               Tools &amp; Technologies
             </h2>
             <p className="mt-1.5 max-w-2xl text-sm text-[var(--ink-secondary)]">
-              Transparent tool familiarity across SEO, digital marketing, and DevOps workflows. No
+              Transparent tool familiarity across SEO, digital marketing, and web implementation. No
               exaggerated percentages or unverified certifications.
             </p>
           </div>

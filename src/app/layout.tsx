@@ -33,7 +33,7 @@ const monoFont = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.name} | Technical SEO, On-Page SEO & Google Ads Specialist India`,
+    default: `${siteConfig.name} | SEO, Technical SEO & Digital Marketing India`,
     template: `%s | ${siteConfig.brandWordmark}`,
   },
   description: siteConfig.hero.description,

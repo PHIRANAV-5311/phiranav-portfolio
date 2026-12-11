@@ -35,13 +35,13 @@ export const aeoQuestions: AeoQuestion[] = [
     relatedLink: { label: "Read Website Speed & SEO Article", href: "/blog/website-speed-ux-and-seo" },
   },
   {
-    id: "how-devops-helps-technical-seo",
-    question: "How does DevOps knowledge help with Technical SEO?",
+    id: "how-technical-knowledge-helps-seo",
+    question: "How does a Computer Science background help with Technical SEO?",
     directAnswer:
-      "DevOps knowledge helps with Technical SEO because search performance depends heavily on servers, HTTP status codes, caching, DNS, HTTPS configuration, and deployment pipelines. An engineer-trained specialist diagnoses root causes—like misconfigured redirects, heavy bundles, or blocked bots—instead of only flagging surface warnings.",
+      "A Computer Science background helps with Technical SEO because search performance depends heavily on clean HTML structure, HTTP status codes, rendering behavior, caching, and Core Web Vitals. Technical literacy helps diagnose root causes—like client-side rendering traps, heavy bundles, or broken canonicals—instead of only flagging surface warnings.",
     practicalDetail:
-      "Understanding Linux, Git workflows, Dockerized environments, and build-time static rendering also makes collaboration with development teams faster, ensuring SEO requirements are embedded cleanly into releases rather than patched afterward.",
-    relatedLink: { label: "Read My DevOps-to-SEO Story", href: "/about" },
+      "Understanding how browsers parse HTML, CSS, JavaScript, and structured JSON-LD makes collaboration with development teams faster, ensuring SEO requirements are embedded cleanly into templates rather than patched afterward.",
+    relatedLink: { label: "Read My Transition to SEO", href: "/about" },
   },
   {
     id: "what-is-in-website-seo-audit",
