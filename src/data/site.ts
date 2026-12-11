@@ -48,7 +48,7 @@ export const siteConfig = {
   contact: {
     email: "phiranav.senthil@gmail.com",
     linkedin: "https://www.linkedin.com/in/phiranav-senthil-kumar-8a880b32b",
-    github: "https://github.com/Phiranav",
+    github: "https://github.com/PHIRANAV-5311",
     whatsappNumber: "916382205686",
     whatsappDisplay: "+91 63822 05686",
     // Configure NEXT_PUBLIC_CONTACT_ENDPOINT (e.g., Formspree or Web3Forms) when ready
