@@ -4,13 +4,13 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ExternalLink, FileText, Info } from "lucide-react";
 import { projectsData } from "@/data/projects";
+import { withBasePath } from "@/lib/seo";
 import { useNudgePanelTransition } from "@/components/MotionEffects";
 
 const categories = [
   "All",
-  "E-Commerce SEO Audit",
+  "Local Business SEO Audit",
   "Personal Portfolio Audit",
-  "Technical SEO",
 ] as const;
 
 export function ProjectsShowcase() {
@@ -55,7 +55,7 @@ export function ProjectsShowcase() {
           >
             <div className="overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
               <img
-                src={project.screenshot}
+                src={withBasePath(project.screenshot)}
                 alt={project.screenshotAlt}
                 width={960}
                 height={560}

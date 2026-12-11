@@ -8,6 +8,13 @@ interface PageMetaOptions {
   type?: "website" | "article" | "profile";
 }
 
+export function withBasePath(path: string): string {
+  const base = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
+  if (!path) return base || "/";
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${base}${normalized}`;
+}
+
 export function buildCanonicalUrl(path: string): string {
   const base = siteConfig.siteUrl.replace(/\/+$/, "");
   if (!path || path === "/") return `${base}/`;
@@ -67,18 +74,29 @@ export function buildPersonSchema() {
     "@id": `${buildCanonicalUrl("/")}#person`,
     name: siteConfig.name,
     url: buildCanonicalUrl("/"),
-    jobTitle: "SEO & Digital Marketing Specialist",
-    description: siteConfig.usp,
+    jobTitle: "SEO & Digital Marketing Fresher",
+    description: siteConfig.careerObjective,
+    email: `mailto:${siteConfig.contact.email}`,
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Alagappa University",
+    },
     knowsAbout: [
       "Technical SEO",
       "On-Page SEO",
       "Off-Page SEO",
-      "Answer Engine Optimization",
+      "Answer Engine Optimization (AEO)",
+      "Generative Engine Optimization (GEO)",
       "Google Ads",
       "Core Web Vitals",
-      "DevOps",
       "Website Architecture",
     ],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Erode",
+      addressRegion: "Tamil Nadu",
+      addressCountry: siteConfig.location.countryCode,
+    },
     homeLocation: {
       "@type": "Country",
       name: siteConfig.location.country,
@@ -107,7 +125,7 @@ export function buildProfilePageSchema() {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     url: buildCanonicalUrl("/about"),
-    name: `About ${siteConfig.name} | From DevOps Infrastructure to SEO`,
+    name: `About ${siteConfig.name} | Computer Science Graduate Transitioning to SEO & Digital Marketing`,
     mainEntity: {
       "@id": `${buildCanonicalUrl("/")}#person`,
     },

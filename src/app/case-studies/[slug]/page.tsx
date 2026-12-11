@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { AlertTriangle, ExternalLink, Eye, ShieldAlert } from "lucide-react";
+import { AlertTriangle, ExternalLink, Eye, ListChecks, ShieldAlert, Wrench } from "lucide-react";
 import { projectsData } from "@/data/projects";
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata, withBasePath } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -84,7 +84,7 @@ export default async function CaseStudyDetailPage({
 
       <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)]">
         <img
-          src={project.screenshot}
+          src={withBasePath(project.screenshot)}
           alt={project.screenshotAlt}
           width={960}
           height={560}
@@ -122,6 +122,63 @@ export default async function CaseStudyDetailPage({
           </div>
         </div>
       </section>
+
+      {/* Audit Steps Followed & Free Tools Used (when present) */}
+      {(project.auditStepsFollowed || project.freeToolsUsed) && (
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {project.auditStepsFollowed && (
+            <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+              <div className="flex items-center gap-2">
+                <ListChecks className="h-5 w-5 text-[var(--accent-primary)]" aria-hidden="true" />
+                <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+                  Audit Steps Followed
+                </h2>
+              </div>
+              <ol className="mt-4 space-y-3">
+                {project.auditStepsFollowed.map((item) => (
+                  <li
+                    key={item.step}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5"
+                  >
+                    <p className="font-mono text-xs font-semibold text-[var(--accent-primary)]">
+                      {item.step}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {item.detail}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          {project.freeToolsUsed && (
+            <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+              <div className="flex items-center gap-2">
+                <Wrench className="h-5 w-5 text-[var(--accent-signal)]" aria-hidden="true" />
+                <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+                  Free Tools Used
+                </h2>
+              </div>
+              <ul className="mt-4 space-y-3">
+                {project.freeToolsUsed.map((entry) => (
+                  <li
+                    key={entry.tool}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5"
+                  >
+                    <p className="font-display text-sm font-bold text-[var(--ink-primary)]">
+                      {entry.tool}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {entry.usage}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      )}
 
       {/* Black-Hat / Spam Policy Risks (when present) */}
       {project.blackHatAndSpamRisks && project.blackHatAndSpamRisks.length > 0 && (

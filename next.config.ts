@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
-  // Configured for static export compatibility (GitHub Pages ready when hosting is requested later)
   output: "export",
   trailingSlash: true,
+  ...(basePath ? { basePath, assetPrefix: basePath } : {}),
   images: {
     unoptimized: true,
   },

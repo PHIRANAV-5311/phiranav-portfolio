@@ -24,13 +24,12 @@ export default function ProjectsPage() {
 
       <div className="max-w-3xl">
         <h1 className="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
-          SEO-Optimized Portfolio Websites &amp; Practical Projects
+          Live SEO Audits &amp; Practical Projects
         </h1>
         <p className="mt-4 text-base leading-relaxed text-[var(--ink-secondary)]">
-          These showcases demonstrate how I structure SEO-friendly portfolio websites—covering
-          clean URL hierarchy, metadata optimization, Core Web Vitals awareness, and schema markup.
-          Editable placeholder showcases are marked clearly so no metrics or client outcomes are
-          ever fabricated.
+          Real-world technical, on-page, Local SEO, AEO, and E-E-A-T diagnostic audits conducted on
+          live websites using free tools—documenting directly observed findings, steps followed,
+          and prioritized fixes without fabricated metrics.
         </p>
       </div>
 

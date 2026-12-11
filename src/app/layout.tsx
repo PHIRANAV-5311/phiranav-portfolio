@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
-import { buildPersonSchema, buildWebSiteSchema } from "@/lib/seo";
+import { buildPersonSchema, buildWebSiteSchema, withBasePath } from "@/lib/seo";
 
 const displayFont = Space_Grotesk({
   subsets: ["latin"],
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.hero.description,
   icons: {
-    icon: "/favicon.svg",
+    icon: withBasePath("/favicon.svg"),
   },
   verification: {
     ...(siteConfig.analytics.gscVerification

@@ -1,6 +1,6 @@
-import { Download, Github, Linkedin, Mail, MessageSquare } from "lucide-react";
+import { Download, Github, Linkedin, Mail, MapPin, MessageSquare } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata, withBasePath } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { ContactForm } from "@/components/ContactForm";
@@ -110,22 +110,28 @@ export default function ContactPage() {
                 <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-signal)]" aria-hidden="true" />
                 <div>
                   <span className="block text-xs font-semibold text-[var(--ink-secondary)]">
-                    WhatsApp (Optional)
+                    Phone / WhatsApp
                   </span>
-                  {siteConfig.contact.whatsappNumber ? (
-                    <a
-                      href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-[var(--ink-primary)] hover:text-[var(--accent-primary)]"
-                    >
-                      {siteConfig.contact.whatsappDisplay}
-                    </a>
-                  ) : (
-                    <span className="text-[var(--ink-secondary)]">
-                      {siteConfig.contact.whatsappDisplay}
-                    </span>
-                  )}
+                  <a
+                    href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[var(--ink-primary)] hover:text-[var(--accent-primary)]"
+                  >
+                    {siteConfig.contact.whatsappDisplay}
+                  </a>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]" aria-hidden="true" />
+                <div>
+                  <span className="block text-xs font-semibold text-[var(--ink-secondary)]">
+                    Location
+                  </span>
+                  <span className="font-medium text-[var(--ink-primary)]">
+                    {siteConfig.location.locality}, {siteConfig.location.region}, {siteConfig.location.country}
+                  </span>
                 </div>
               </li>
             </ul>
@@ -136,11 +142,11 @@ export default function ContactPage() {
               Resume / CV
             </h2>
             <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-              Download a concise overview of my DevOps background, SEO capabilities, and practical
-              website optimization work (template PDF—update before live launch).
+              Download Phiranav S&apos;s updated resume PDF covering B.Sc. Computer Science, SEO &amp;
+              AEO skills, and live website projects.
             </p>
             <a
-              href={siteConfig.resumePath}
+              href={withBasePath(siteConfig.resumePath)}
               download
               className="btn-primary-glow mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
             >

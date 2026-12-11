@@ -17,7 +17,7 @@ export interface SkillCategory {
 
 export interface ToolItem {
   name: string;
-  category: "SEO and Analytics" | "Digital Marketing" | "Development and DevOps";
+  category: "SEO and Analytics" | "Digital Marketing & CMS" | "Development and DevOps";
   level: "Experienced" | "Familiar" | "Currently Learning";
   purpose: string;
 }
@@ -28,190 +28,162 @@ export const skillCategories: SkillCategory[] = [
     title: "On-Page SEO",
     subtitle: "Search Intent, Content Structure & Relevance",
     summary:
-      "Structuring visible page elements so both human visitors and search engines immediately grasp topic focus and search intent.",
+      "Foundational and practical skills structuring visible page elements so visitors and search engines understand topic focus and search intent.",
     skills: [
       {
-        name: "Keyword Research & Search Intent Analysis",
+        name: "Keyword Research Fundamentals & Search Intent",
         description:
-          "Mapping informational, commercial, and transactional queries for Indian and global English search without keyword cannibalization.",
+          "Identifying informational, commercial, and local Indian English queries without keyword cannibalization.",
         level: "Practical Experience",
         tools: ["Google Keyword Planner", "Google Trends", "People Also Ask"],
       },
       {
-        name: "Meta Title & Meta Description Optimization",
+        name: "Title Tags & Meta Description Optimization",
         description:
-          "Crafting concise, intent-aligned titles and descriptions that clearly communicate page value without keyword stuffing.",
+          "Writing concise, intent-matched titles and meta descriptions for targeted search relevance.",
         level: "Practical Experience",
-        tools: ["Google Search Console", "SERP Preview Checks"],
+        tools: ["Google Search Console", "SERP Snippet Checks"],
       },
       {
-        name: "Heading Hierarchy & Content Structure",
+        name: "Semantic Heading Structure (H1–H3) & Content Optimization",
         description:
-          "Enforcing a single clear H1 and logical H2/H3 outline with direct-answer openings for AEO and readability.",
+          "Enforcing a single primary H1, logical H2/H3 outlines, and clear, readable body copy.",
         level: "Practical Experience",
         tools: ["Semantic HTML", "Lighthouse"],
       },
       {
-        name: "Internal Linking & URL Structure",
+        name: "URL Optimization, Internal Linking & Image Alt Text",
         description:
-          "Building clean, descriptive URL paths and contextual anchor links connecting hub pages, services, and supporting articles.",
+          "Designing clean descriptive URLs, contextual internal links, and meaningful alt attributes.",
         level: "Practical Experience",
-        tools: ["Screaming Frog", "Site Architecture Maps"],
-      },
-      {
-        name: "Image SEO & Alt Text Optimization",
-        description:
-          "Using descriptive filenames, meaningful alt attributes, explicit dimensions, and modern WebP/AVIF formats.",
-        level: "Practical Experience",
-        tools: ["PageSpeed Insights", "Next.js / WebP"],
-      },
-      {
-        name: "Competitor Analysis & Semantic SEO Fundamentals",
-        description:
-          "Evaluating top-ranking pages for topic coverage, structural gaps, and related entity concepts.",
-        level: "Familiar",
-        tools: ["Ahrefs", "SEMrush", "Manual SERP Audits"],
+        tools: ["Screaming Frog SEO Spider", "HTML / Next.js"],
       },
     ],
   },
   {
     id: "technical-seo",
     title: "Technical SEO",
-    subtitle: "Crawlability, Indexing, Speed & Schema",
+    subtitle: "Crawlability, Indexability, Performance & Schema",
     summary:
-      "Applying infrastructure and web-engineering discipline to remove crawling bottlenecks, protect indexation, and improve Core Web Vitals.",
+      "Applying Computer Science and technical operations discipline to crawlability, indexation, sitemaps, robots.txt, and website performance.",
     skills: [
       {
-        name: "Technical SEO Auditing",
+        name: "Crawlability & Indexability Diagnostics",
         description:
-          "End-to-end site health checks covering status codes, index coverage, duplicate URLs, and prioritized engineering fixes.",
+          "Auditing pre-JS HTML vs client rendering, HTTP status codes (301, 404, Soft 404s), and canonical tags.",
         level: "Practical Experience",
-        tools: ["Screaming Frog", "Google Search Console"],
+        tools: ["Screaming Frog SEO Spider", "Google Search Console"],
       },
       {
-        name: "Crawlability & Indexability (Sitemaps, Robots.txt, Canonicals)",
+        name: "XML Sitemaps & Robots.txt Configuration",
         description:
-          "Configuring XML sitemaps, robots.txt directives, canonical tags, redirect rules, and clean 404 handling.",
+          "Creating and validating clean sitemap.xml and robots.txt files for accurate bot discovery.",
         level: "Practical Experience",
-        tools: ["Google Search Console", "Bing Webmaster Tools"],
+        tools: ["Google Search Console", "XML Sitemap Validation"],
       },
       {
-        name: "Website Speed & Core Web Vitals (LCP, INP, CLS)",
+        name: "Website Performance Fundamentals (Core Web Vitals)",
         description:
-          "Diagnosing render-blocking assets, layout shifts, font loading, caching headers, and JavaScript payload weight.",
+          "Evaluating LCP, INP, CLS, JS/CSS bundle sizes, font loading, and image dimensions.",
         level: "Practical Experience",
-        tools: ["PageSpeed Insights", "Lighthouse", "Chrome DevTools"],
+        tools: ["Google PageSpeed Insights", "Lighthouse"],
       },
       {
-        name: "Website Architecture & Mobile-Friendly Optimization",
+        name: "Structured Data (JSON-LD Schema Markup)",
         description:
-          "Designing shallow click-depth navigation and responsive mobile-first layouts tested across viewports.",
-        level: "Practical Experience",
-        tools: ["Lighthouse", "Responsive Browser Testing"],
-      },
-      {
-        name: "Structured Data & JSON-LD Schema Markup",
-        description:
-          "Implementing accurate Person, WebSite, Service, Article, and BreadcrumbList markup aligned with visible content.",
+          "Implementing and auditing Person, LocalBusiness, WebSite, Service, Article, and BreadcrumbList schema.",
         level: "Practical Experience",
         tools: ["Schema.org Validator", "Google Rich Results Test"],
       },
-      {
-        name: "Duplicate Content, Broken-Link & Redirect Management",
-        description:
-          "Detecting orphan URLs, redirect chains, 404 errors, and trailing-slash/protocol mismatches.",
-        level: "Familiar",
-        tools: ["Screaming Frog", "HTTP Header Inspection"],
-      },
     ],
   },
   {
-    id: "off-page-seo",
-    title: "Off-Page SEO",
-    subtitle: "Ethical Authority & Link Analysis",
+    id: "aeo-geo",
+    title: "AEO & GEO",
+    subtitle: "Answer Engine & Generative Engine Optimization",
     summary:
-      "Developing white-hat authority strategies grounded in useful resources, verified profiles, and competitor link research.",
+      "Foundational and introductory understanding of structuring content and entities for AI Overviews, Copilot, and generative search engines.",
     skills: [
       {
-        name: "Backlink & Competitor Link Profile Research",
+        name: "Answer Engine Optimization (AEO) Fundamentals",
         description:
-          "Inspecting referring domains, anchor patterns, and authority gaps across competing websites.",
+          "Structuring concise 40–60 word direct answers under question-based headings for clean passage retrieval.",
         level: "Familiar",
-        tools: ["Ahrefs", "SEMrush", "Google Search Console"],
+        tools: ["Direct-Answer Formatting", "FAQ & Entity Markup"],
       },
       {
-        name: "Ethical Link-Building & Digital Authority Strategies",
+        name: "Generative Engine Optimization (GEO) & Entity Clarity",
         description:
-          "Planning editorial outreach, genuine resource contributions, and professional profile citations without spam or paid link schemes.",
+          "Maintaining consistent author, brand, and sameAs signals aligned with visible page facts.",
         level: "Currently Learning",
-        tools: ["Content Assets", "Digital PR Outreach"],
+        tools: ["Schema.org", "E-E-A-T Audits"],
       },
     ],
   },
   {
-    id: "google-ads-marketing",
-    title: "Digital Marketing & Google Ads",
-    subtitle: "Search Campaigns & Landing Page Alignment",
+    id: "off-page-and-marketing",
+    title: "Off-Page, Digital Marketing & CMS",
+    subtitle: "Backlinks, Google Ads Basics & WordPress CMS",
     summary:
-      "Pairing search intent fundamentals with fast, relevant landing pages for measurable paid and organic acquisition.",
+      "Combining foundational off-page link concepts, SEO content planning, introductory Google Ads, and CMS fundamentals.",
     skills: [
       {
-        name: "Google Ads Fundamentals & Search Campaign Structure",
+        name: "Off-Page SEO & Backlink Fundamentals",
         description:
-          "Structuring tightly themed ad groups, match types, and negative keyword lists aligned with user intent.",
+          "Understanding ethical link-building concepts, referring domain hygiene, and avoiding black-hat link schemes.",
         level: "Familiar",
+        tools: ["Google Search Console", "Ethical Outreach Concepts"],
+      },
+      {
+        name: "SEO Content Planning & Search Intent Alignment",
+        description:
+          "Planning hub-and-spoke content structures and readable informational guides.",
+        level: "Practical Experience",
+        tools: ["Google Trends", "Keyword Planner"],
+      },
+      {
+        name: "Google Ads Fundamentals",
+        description:
+          "Basic understanding of Google Search campaign structure, keyword targeting, and landing page alignment.",
+        level: "Currently Learning",
         tools: ["Google Ads", "Google Keyword Planner"],
       },
       {
-        name: "Keyword Targeting & Ad Copy Fundamentals",
+        name: "WordPress CMS & Website Development Basics",
         description:
-          "Writing clear, relevant Responsive Search Ad copy matched to high-intent queries.",
-        level: "Currently Learning",
-        tools: ["Google Ads"],
-      },
-      {
-        name: "Landing Page & Conversion Optimization Fundamentals",
-        description:
-          "Improving message match, mobile load speed, and clear CTA hierarchy to reduce friction on inquiry pages.",
-        level: "Practical Experience",
-        tools: ["Google Analytics 4", "Microsoft Clarity", "PageSpeed Insights"],
+          "Theoretical knowledge of WordPress CMS alongside introductory hands-on website development and deployment.",
+        level: "Familiar",
+        tools: ["WordPress CMS (Theoretical)", "HTML/CSS", "GitHub Pages"],
       },
     ],
   },
   {
-    id: "devops-technical",
-    title: "DevOps & Technical Background",
-    subtitle: "Infrastructure, Deployment & Performance Foundations",
+    id: "technical-and-professional",
+    title: "DevOps, CS & Professional Skills",
+    subtitle: "Computer Science, Documentation & Analytical Rigor",
     summary:
-      "Practical technical operations foundation that directly reinforces Technical SEO and fast website engineering.",
+      "Technical foundation from B.Sc. Computer Science & DevOps workflows paired with analytical thinking, visualization, and documentation.",
     skills: [
       {
-        name: "Linux & Server Fundamentals",
+        name: "Git, GitHub, Linux & Deployment Fundamentals",
         description:
-          "Understanding web server behavior, routing, HTTP response headers, permissions, and basic infrastructure troubleshooting.",
+          "Managing version-controlled static builds, GitHub Pages deployments, and HTTP/DNS basics.",
         level: "Practical Experience",
-        tools: ["Linux CLI", "HTTP / DNS Diagnostics"],
+        tools: ["Git", "GitHub", "Linux", "Next.js / Vite"],
       },
       {
-        name: "Git, GitHub & CI/CD Fundamentals",
+        name: "Analytical Thinking & Data Visualisation",
         description:
-          "Managing version-controlled releases, automated build checks, and clean deployment workflows.",
+          "Interpreting crawl diagnostics, quantitative patterns, and presenting clear visual audit summaries.",
         level: "Practical Experience",
-        tools: ["Git", "GitHub", "CI/CD Pipelines"],
+        tools: ["Structured Reports", "SVG / Charts"],
       },
       {
-        name: "Docker & Cloud Fundamentals",
+        name: "Documentation & Communication",
         description:
-          "Understanding containerized environments, static/CDN asset delivery, and cloud hosting concepts.",
-        level: "Familiar",
-        tools: ["Docker", "Cloud Platforms"],
-      },
-      {
-        name: "SEO-Friendly Website Deployment",
-        description:
-          "Shipping static and modern web builds with clean URLs, HTTPS readiness, asset optimization, and zero console errors.",
+          "Writing actionable P0/P1/P2 SEO audit roadmaps, clear CV/case study breakdowns, and client explanations.",
         level: "Practical Experience",
-        tools: ["Next.js", "TypeScript", "Tailwind CSS"],
+        tools: ["Markdown Audits", "Technical Specs"],
       },
     ],
   },
@@ -220,107 +192,71 @@ export const skillCategories: SkillCategory[] = [
 export const toolsShowcase: ToolItem[] = [
   // SEO and Analytics
   {
-    name: "Google Search Console",
-    category: "SEO and Analytics",
-    level: "Experienced",
-    purpose: "Indexing checks, sitemap submission, URL inspection, and query click/impression monitoring.",
-  },
-  {
-    name: "Google PageSpeed Insights",
-    category: "SEO and Analytics",
-    level: "Experienced",
-    purpose: "Core Web Vitals (LCP, INP, CLS) diagnostics for mobile and desktop.",
-  },
-  {
-    name: "Lighthouse",
-    category: "SEO and Analytics",
-    level: "Experienced",
-    purpose: "Local performance, accessibility, SEO metadata, and best-practices auditing.",
-  },
-  {
-    name: "Google Analytics 4",
+    name: "Google Search Console (GSC)",
     category: "SEO and Analytics",
     level: "Familiar",
-    purpose: "Organic traffic behavior, engagement metrics, and conversion event tracking.",
+    purpose: "Indexing checks, XML sitemap submission, URL inspection, and organic query tracking.",
+  },
+  {
+    name: "Google Analytics 4 (GA4)",
+    category: "SEO and Analytics",
+    level: "Familiar",
+    purpose: "Monitoring organic traffic behavior, engagement, and conversion events.",
+  },
+  {
+    name: "Screaming Frog SEO Spider",
+    category: "SEO and Analytics",
+    level: "Familiar",
+    purpose: "Crawling URLs for status codes, broken links, missing alt text, and duplicate titles.",
   },
   {
     name: "Google Keyword Planner",
     category: "SEO and Analytics",
     level: "Familiar",
-    purpose: "India-targeted keyword discovery, grouping, and search demand validation.",
+    purpose: "India-targeted keyword discovery, grouping, and search intent mapping.",
+  },
+  {
+    name: "Google PageSpeed Insights / Lighthouse",
+    category: "SEO and Analytics",
+    level: "Experienced",
+    purpose: "Diagnosing Core Web Vitals (LCP, INP, CLS), SEO metadata, and mobile performance.",
   },
   {
     name: "Google Trends",
     category: "SEO and Analytics",
     level: "Experienced",
-    purpose: "Regional seasonality and topic interest comparison across India.",
+    purpose: "Comparing topic seasonality and regional search interest across India.",
   },
-  {
-    name: "Screaming Frog",
-    category: "SEO and Analytics",
-    level: "Familiar",
-    purpose: "Site crawling for broken links, redirect chains, duplicate titles, and canonicals.",
-  },
-  {
-    name: "Ahrefs",
-    category: "SEO and Analytics",
-    level: "Currently Learning",
-    purpose: "Competitor keyword gap and referring-domain analysis.",
-  },
-  {
-    name: "SEMrush",
-    category: "SEO and Analytics",
-    level: "Currently Learning",
-    purpose: "Topic research, site audit comparisons, and SERP feature tracking.",
-  },
-  // Digital Marketing
+  // Digital Marketing & CMS
   {
     name: "Google Ads",
-    category: "Digital Marketing",
+    category: "Digital Marketing & CMS",
     level: "Currently Learning",
-    purpose: "Search campaign structuring, keyword match targeting, and ad copy fundamentals.",
+    purpose: "Basic understanding of Search Ads campaign structure and keyword targeting.",
   },
   {
-    name: "Google Tag Manager",
-    category: "Digital Marketing",
-    level: "Familiar",
-    purpose: "Clean deployment of GA4 events and CTA conversion triggers.",
-  },
-  {
-    name: "Microsoft Clarity",
-    category: "Digital Marketing",
-    level: "Familiar",
-    purpose: "Heatmaps and UX friction observation on key landing pages.",
+    name: "WordPress CMS",
+    category: "Digital Marketing & CMS",
+    level: "Currently Learning",
+    purpose: "Theoretical knowledge of content management, permalinks, and on-page SEO setup.",
   },
   // Development and DevOps
   {
-    name: "GitHub",
+    name: "Git & GitHub",
     category: "Development and DevOps",
     level: "Experienced",
-    purpose: "Version control, clean source management, and deployment workflows.",
+    purpose: "Version control, clean code workflows, and GitHub Pages portfolio deployments.",
   },
   {
-    name: "Linux",
+    name: "HTML, CSS, Next.js & Vite",
     category: "Development and DevOps",
     level: "Experienced",
-    purpose: "Server environment familiarity, CLI tooling, and hosting diagnostics.",
+    purpose: "Building semantic, responsive, search-friendly static and modern web portfolios.",
   },
   {
-    name: "Docker",
+    name: "Linux & Docker Fundamentals",
     category: "Development and DevOps",
     level: "Familiar",
-    purpose: "Consistent local and containerized web environments.",
-  },
-  {
-    name: "Cloud Platforms",
-    category: "Development and DevOps",
-    level: "Familiar",
-    purpose: "Static/CDN delivery, DNS setup, and HTTPS-ready hosting.",
-  },
-  {
-    name: "CI/CD Tools",
-    category: "Development and DevOps",
-    level: "Familiar",
-    purpose: "Automated build checks and predictable deployment steps.",
+    purpose: "Understanding server environments, HTTP responses, and deployment fundamentals.",
   },
 ];

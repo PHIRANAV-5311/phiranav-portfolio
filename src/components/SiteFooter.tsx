@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { servicesData } from "@/data/services";
+import { withBasePath } from "@/lib/seo";
 
 export function SiteFooter() {
   return (
@@ -67,12 +68,12 @@ export function SiteFooter() {
             >
               {siteConfig.contact.email}
             </a>
-            <Link href="/sitemap.xml" className="hover:text-[var(--accent-primary)]">
+            <a href={withBasePath("/sitemap.xml")} className="hover:text-[var(--accent-primary)]">
               XML Sitemap
-            </Link>
-            <Link href="/robots.txt" className="hover:text-[var(--accent-primary)]">
+            </a>
+            <a href={withBasePath("/robots.txt")} className="hover:text-[var(--accent-primary)]">
               Robots.txt
-            </Link>
+            </a>
           </div>
         </div>
       </div>

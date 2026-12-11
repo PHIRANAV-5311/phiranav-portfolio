@@ -5,10 +5,20 @@ export interface EeatEvaluation {
   trustworthiness: string;
 }
 
+export interface AuditStep {
+  step: string;
+  detail: string;
+}
+
+export interface FreeToolEntry {
+  tool: string;
+  usage: string;
+}
+
 export interface ProjectItem {
   slug: string;
   title: string;
-  category: "E-Commerce SEO Audit" | "Personal Portfolio Audit" | "Technical SEO";
+  category: "Local Business SEO Audit" | "Personal Portfolio Audit";
   clientType: string;
   isPlaceholder: boolean;
   liveUrl: string;
@@ -19,6 +29,8 @@ export interface ProjectItem {
   seoStrategy: string[];
   onPageImprovements: string[];
   technicalImplementations: string[];
+  auditStepsFollowed?: AuditStep[];
+  freeToolsUsed?: FreeToolEntry[];
   blackHatAndSpamRisks?: string[];
   eeatEvaluation?: EeatEvaluation;
   uxAndVisualFindings?: string[];
@@ -47,129 +59,175 @@ export interface ProjectItem {
 
 // =============================================================================
 // PROJECTS & CASE STUDIES
-// Case Study #1 is an illustrative pre-launch E-Commerce audit scenario (zero
-// fabricated metrics). Case Study #2 is a live diagnostic audit of Swathika's
-// public portfolio URL based on directly observed HTML, crawl, and DOM checks.
 // =============================================================================
 export const projectsData: ProjectItem[] = [
   {
-    slug: "ecommerce-startup-seo-blackhat-eeat-audit",
-    title: "Fresh Indian D2C E-Commerce Store: Flaws, Black-Hat Risks & E-E-A-T Audit",
-    category: "E-Commerce SEO Audit",
-    clientType: "Early-Stage Indian D2C Store (Illustrative Pre-Launch Scenario)",
-    isPlaceholder: true,
-    liveUrl: "",
-    screenshot: "/images/case-study-ecommerce.svg",
+    slug: "beautywares-coimbatore-tiles-seo-audit",
+    title: "Local Tiles Showroom Live SEO Audit — BeautyWares (Coimbatore)",
+    category: "Local Business SEO Audit",
+    clientType: "Beauty Wares — Tiles & Sanitaryware Showroom (Ganapathy, Coimbatore, Tamil Nadu)",
+    isPlaceholder: false,
+    liveUrl: "https://beautywares.in/",
+    screenshot: "/images/case-study-beautywares.svg",
     screenshotAlt:
-      "Diagnostic overview of a fresh Indian D2C e-commerce store highlighting technical flaws, black-hat SEO spam risks, and E-E-A-T trust gaps",
+      "Live technical, local SEO, JSON-LD schema, and E-E-A-T audit summary for beautywares.in in Coimbatore",
     shortDescription:
-      "Original pre-launch diagnostic audit for a newly launched Indian e-commerce business—identifying crawl traps, dangerous black-hat SEO shortcuts, E-E-A-T trust deficiencies, and a clean technical remediation roadmap.",
+      "End-to-end live technical, on-page, schema, E-E-A-T, and Coimbatore Local SEO audit of beautywares.in—identifying a 4.50 MB JS bundle, CSR empty shell, Soft 404s, 5 broken JSON-LD blocks, NAP conflicts, and unedited template copy using free tools.",
     objectives: [
-      "Audit a fresh e-commerce storefront before paid ads or organic scaling begin.",
-      "Eliminate black-hat and spam-policy risks that can trigger Google manual actions.",
-      "Strengthen E-E-A-T trust signals essential for new Indian online shoppers and search engines.",
+      "Audit beautywares.in across HTTP/HTTPS redirects, raw pre-JS HTML, crawlability, bundle weight, JSON-LD schema, and mobile UX.",
+      "Evaluate Local SEO consistency (Name, Address, Phone, Hours, Map, Brands) for Coimbatore tile and sanitaryware searches.",
+      "Deliver a prioritized P0/P1/P2 remediation roadmap using zero paid enterprise tools and zero fabricated metrics.",
     ],
     seoStrategy: [
-      "Separate indexable category and product pages from non-indexable filter/sort parameters to protect crawl efficiency.",
-      "Build transactional category intent paired with authentic buyer guides and transparent Indian business policies.",
+      "Move from a 1,742-byte Client-Side Rendered (CSR) React shell with a blocking preloader to pre-rendered HTML with clean canonical URLs and complete sitemap coverage.",
+      "Standardize Coimbatore NAP + operating hours across header/footer/contact/schema and replace invalid JSON-LD with verified LocalBusiness / HomeAndConstructionBusiness markup.",
     ],
     onPageImprovements: [
-      "Replace keyword-stuffed SKU titles with clean '[Brand] [Product Type] — [Key Material/Use]' patterns.",
-      "Rewrite copied supplier product blurbs into original descriptions with sizing, care, and real usage details.",
-      "Create unique meta titles, descriptions, and H1s per collection rather than duplicating across paginated pages.",
+      "Enforce 1 visible <h1> per page (fix 4 H1s on / including 3 hidden empty H1s, 2 H1s on /about, and 6 empty H2s + 3 empty H3s).",
+      "Remove unedited template copy ('employee wellbeing needs' on /contact, 'restricted movement in the restroom' under Laying Aids) and blank metric counters ('+ Happy Clients').",
+      "Add descriptive alt text and explicit width/height dimensions across all 177 images (100 currently missing alt or alt='') and fix subpage badge typo ('WHERE BEAUTY WEARS').",
     ],
     technicalImplementations: [
-      "Add self-referencing canonicals on primary collection/product URLs and block or canonicalize '?sort=', '?color=', and '?price=' combinations.",
-      "Generate a clean XML sitemap containing only 200-status canonical collections and products (excluding cart, checkout, and internal search pages).",
-      "Implement policy-compliant Product, Offer, and BreadcrumbList JSON-LD schema and compress hero/product imagery to WebP/AVIF.",
+      "Pre-render/SSR core routes and split the 4,495,482-byte (~4.50 MB) JS bundle + 691,591-byte CSS; remove redundant jQuery 3.6.0 and the 500ms setInterval DOM-removal hotfix.",
+      "Return true HTTP 404 status on non-existent URLs instead of HTTP 200 Soft 404s, and fix broken API/detail routes (/api/static/blog/undefined returning 404; empty /category-list/... and August 2026 blog pages).",
+      "Repair all 5 JSON-LD blocks (replace invalid @type 'Tile Shop', fix 21:30-19:30 hours and mismatched phone 8071912327, remove homepage NewsArticle with blank author/publisher, fix Organization legalName & PostalAddress).",
+      "Expand sitemap.xml beyond 8 pages to include clean category, brand, and article URLs without raw MongoDB IDs, trailing hyphens, or unencoded '&'; remove duplicate meta robots tags and fix favicon MIME type.",
+    ],
+    auditStepsFollowed: [
+      {
+        step: "Step 1 — HTTP, Redirects & Server Response Audit",
+        detail:
+          "Tested http://, http://www., https://www., and https://beautywares.in/ with manual redirect tracing (verified 301 canonicalization to https://beautywares.in/ in 202–404 ms on Nginx) plus Soft 404 testing on non-existent paths.",
+      },
+      {
+        step: "Step 2 — Crawl Files & Raw Pre-JS HTML Inspection",
+        detail:
+          "Checked robots.txt, sitemap.xml, sitemap_index.xml, and raw HTML (1,742-byte CSR <div id='root'></div> shell), uncovering the jQuery 3.6.0 script and infinite 500ms setInterval DOM mutation script.",
+      },
+      {
+        step: "Step 3 — Asset Weight & Performance Profiling",
+        detail:
+          "Measured exact JS (4.50 MB) and CSS (692 KB) payload sizes and attempted Google PageSpeed Insights API checks (returned HTTP 429 rate limit—recorded transparently without inventing scores).",
+      },
+      {
+        step: "Step 4 — Headless Browser DOM, Sub-Route & Mobile Audit",
+        detail:
+          "Inspected /, /category, /about, /blogmain, /contact, category-detail, brand-detail, and blog-detail routes at 1280×800 and 390×844 for headings, 177 images, JSON-LD validity, console errors, and 4xx network failures.",
+      },
+      {
+        step: "Step 5 — Coimbatore Local SEO & E-E-A-T Verification",
+        detail:
+          "Cross-checked Name, Address, Phone numbers, opening hours, Google Map embed, social links, stocked brands, and trust/policy pages across header, drawer, footer, subpages, and JSON-LD.",
+      },
+    ],
+    freeToolsUsed: [
+      {
+        tool: "Node.js Fetch HTTP & Redirect Inspector",
+        usage:
+          "Checked 301 redirect chains, response latency, Nginx headers, robots.txt, sitemap.xml, Soft 404 behavior, and exact JS/CSS byte weights.",
+      },
+      {
+        tool: "Raw Pre-JS HTML Source Audit",
+        usage:
+          "Evaluated what search bots see before JavaScript runs (1,742-byte empty shell, inline scripts, and pre-hydration title).",
+      },
+      {
+        tool: "Headless Browser (Chromium CDP) DOM & Network Inspector",
+        usage:
+          "Audited post-JS headings, 177 <img> tags, 5 JSON-LD blocks, sub-routes, 404 API errors, and 390×844 mobile viewport overflow.",
+      },
+      {
+        tool: "Google PageSpeed Insights API (Rate-Limited Check)",
+        usage:
+          "Attempted automated mobile/desktop PSI run; returned HTTP 429 without API key, so payload weight and preloader delay were documented directly instead.",
+      },
     ],
     blackHatAndSpamRisks: [
-      "Fake Review & AggregateRating Schema: Injecting hardcoded 5-star ratings into JSON-LD before real customer reviews exist violates Google's structured data spam policies.",
-      "Doorway City Landing Pages: Publishing dozens of identical '/buy-[product]-in-chennai', '/delhi', '/mumbai' pages with only city names swapped risks doorway-abuse penalties.",
-      "Keyword Stuffing & Hidden Footer Text: Cramming repeated exact-match phrases in tiny contrast-poor footer blocks hurts readability and triggers spam signals.",
-      "Automated / Paid Backlink Packages: Buying bulk forum, comment, or PBN links on a brand-new domain creates unnatural anchor profiles rather than lasting authority.",
-      "Scraped Manufacturer Copy: Reusing supplier descriptions verbatim creates multi-site duplicate content with zero information gain.",
+      "Unintentional Schema & Content Mismatch: Homepage outputs a NewsArticle JSON-LD block with empty author/publisher strings and whitespace logo URL alongside an invalid @type 'Tile Shop' schema with conflicting phone/hours.",
+      "Duplicate / Empty Indexable Routes & Soft 404s: Invalid URLs return HTTP 200 and empty category/blog-detail routes render blank shells—risking soft-404 and thin-content quality dilution.",
+      "Duplicate Carousel Headings: Repeated category <h2> tags and 3 hidden empty <h1> tags dilute semantic clarity.",
     ],
     eeatEvaluation: {
       experience:
-        "Weak initially—relied exclusively on generic supplier renders with no real unboxing photos, sizing tests, or hands-on product context.",
+        "Showroom claims 20,000 sq. ft. across 5 floors and 40+ years, yet omits real showroom floor photos, stocked brand logos on /brands/..., and leaves '+ Happy Clients' counters blank on / and /team.",
       expertise:
-        "Missing—blog section contained generic AI filler without named authors, material comparisons, or practical care advice.",
+        "Older blog posts (Sep 2025) contain detailed guides, but newer top posts (dated Aug 2026) fail to load, and category/contact pages still contain leftover healthcare/HR template copy.",
       authoritativeness:
-        "Unestablished—no Organization schema, no consistent brand entity links (sameAs), and zero credible community or editorial mentions.",
+        "Invalid @type 'Tile Shop' schema, broken Instagram URL ('hhttps://...'), generic root Twitter/LinkedIn footer links, and a free Gmail address (retail.beautywares@gmail.com) weaken brand entity authority.",
       trustworthiness:
-        "High friction—lacked visible founder/business identity, Indian support address/contact hours, GST/billing clarity, and clear Shipping, Return & Refund policies.",
+        "Has Coimbatore Google Map embed and Privacy Policy, but conflicts across 3 sets of opening hours, 2 address wordings, 3 phone numbers (2 visible vs 1 schema), and missing Terms & Conditions.",
     },
+    uxAndVisualFindings: [
+      "Full-screen black SVG preloader blocks first paint on page load until the 4.50 MB JS bundle hydrates.",
+      "Desktop and mobile both hide all navigation behind a 30×30px 4-square icon with no semantic <header> or <nav> landmarks.",
+      "Circular 'CRAFTING SURFACES...' hero badge is clipped at the bottom of the 1280×800 fold; /about renders an unconfigured 00-00-00-00 countdown timer.",
+    ],
     metaOptimizationExample: {
-      beforeTitle: "Buy Best Shoes Online India Cheap Running Shoes Sports Shoes",
-      afterTitle: "Lightweight Running Shoes for Daily Training | [Brand Name] India",
+      beforeTitle: "BeautyWares (pre-JS) -> Best Tiles Showroom in Coimbatore | BeautyWares (post-JS)",
+      afterTitle: "Tiles & Sanitaryware Showroom in Coimbatore | Beauty Wares",
       beforeDescription:
-        "Best cheap shoes buy online India best quality shoes free shipping order now.",
+        "No meta description or canonical tag in raw pre-JS HTML; duplicate meta robots tags post-JS.",
       afterDescription:
-        "Shop breathable everyday running shoes crafted for Indian roads. View sizing guidance, transparent 14-day return policy, and cash-on-delivery details.",
+        "Pre-rendered HTML with unique title, meta description, canonical URL, and validated HomeAndConstructionBusiness JSON-LD per route.",
     },
     structureImprovements: [
-      "Organized flat hierarchy: Home -> Category -> Sub-Category -> Product with breadcrumb navigation.",
-      "Added dedicated Trust Hub links in header/footer (About Us, Contact, Shipping, Returns & Refunds, Privacy Policy).",
+      "Replace raw MongoDB IDs, trailing hyphens, and '&' in category/blog URLs with clean lowercase slugs and include all valid URLs in sitemap.xml.",
+      "Expose crawlable semantic <header>/<nav> links on desktop and fix footer social URLs + Coimbatore NAP consistency.",
     ],
     toolsUsed: [
-      "Screaming Frog",
-      "Google Search Console",
-      "PageSpeed Insights",
-      "Schema.org Validator",
-      "Google Keyword Planner (India)",
+      "Node.js HTTP & Redirect Inspector",
+      "Raw HTML Source Audit",
+      "Headless Browser DOM & Network Audit",
+      "Schema.org & Local SEO Checklist",
     ],
     verifiedResults:
-      "Illustrative Pre-Launch Audit Scenario — Built as a reproducible diagnostic & remediation blueprint. No fabricated traffic, revenue, or ranking numbers.",
+      "Live Audit Completed (December 2026) — Observed 301 HTTPS redirects OK (202–404 ms), 1,742B CSR shell, 4.50 MB JS + 692 KB CSS, Soft 404s (HTTP 200 on missing paths), 100/177 missing img alt, 5 invalid/mismatched JSON-LD blocks, 1 API 404, and 3 conflicting business hours. Prioritized P0/P1/P2 roadmap delivered.",
     caseStudy: {
       overview:
-        "New e-commerce founders often launch templates packed with filter-URL bloat and fall for risky 'quick-rank' SEO shortcuts. This original case study documents how to spot technical flaws, reject black-hat traps, and build genuine E-E-A-T foundations for a fresh Indian D2C store.",
+        "A real-world technical, on-page, Local SEO (Coimbatore), structured data, and E-E-A-T audit of Beauty Wares (https://beautywares.in/), a tiles and sanitaryware showroom in Ganapathy, Coimbatore. Conducted entirely with free diagnostic tools to uncover hidden crawl, speed, schema, and trust barriers.",
       initialRequirements: [
-        "Fast, mobile-first storefront suitable for Indian 4G/5G shoppers.",
-        "Clean category and product discoverability without paid link schemes.",
-        "High trust clarity so first-time buyers feel confident placing orders.",
+        "Verify crawlability, HTTPS canonicalization, sitemap/robots configuration, and asset efficiency.",
+        "Evaluate Coimbatore local visibility signals (NAP consistency, hours, brands, map, schema) and E-E-A-T trust.",
       ],
       challengesIdentified: [
-        "Faceted navigation generated hundreds of crawlable '?color=' and '?sort=' duplicate URLs.",
-        "Templated setup included fake 5-star review widgets, copied supplier descriptions, and missing refund/contact pages.",
-        "Uncompressed 2MB+ PNG banners delayed mobile Largest Contentful Paint (LCP).",
+        "1,742-byte CSR shell paired with a 4.50 MB JS bundle, jQuery 3.6.0, blocking preloader, and 500ms setInterval DOM hack.",
+        "Soft 404 HTTP 200 responses on invalid URLs, empty dynamic category/blog-detail routes, and a 404 backend API call.",
+        "5 JSON-LD blocks with invalid @type ('Tile Shop'), inverted hours (21:30–19:30), mismatched phone, and homepage NewsArticle errors.",
+        "Unedited template text on /contact and Laying Aids, broken 'hhttps://' Instagram link, 100/177 images missing alt, and inconsistent Coimbatore NAP.",
       ],
       seoAnalysis:
-        "Evaluated crawl paths, canonical behavior, URL parameter indexing, structured data spam compliance, mobile Core Web Vitals, and Google's E-E-A-T trust guidelines for transactional websites.",
+        "Tested all 4 HTTP/HTTPS/www variants, robots.txt, sitemap.xml (8 URLs), 9 route status codes, exact JS/CSS byte weights, and rendered DOM across desktop (1280×800) and mobile (390×844).",
       keywordStrategy:
-        "Mapped commercial category terms ('[product category] India') to collection pages, specific SKU attributes to product pages, and genuine sizing/material questions to original buying guides.",
+        "Align homepage with 'Tiles & Sanitaryware Showroom in Coimbatore', give each tile collection (/wall-tiles, /floor-tiles, /sanitaryware) clean slug URLs, and highlight stocked brands for high-intent local buyer searches.",
       onPageWork: [
-        "Eliminated keyword stuffing from H1s, meta titles, and footer links.",
-        "Replaced supplier-copied paragraphs with original product specs, fit notes, and FAQ answers.",
+        "Enforce single H1 per page, remove empty headings, replace leftover HR/accessibility template copy, and add descriptive alt attributes across all product/showroom images.",
       ],
       technicalImprovements: [
-        "Configured robots.txt to disallow cart, checkout, and internal search query URLs.",
-        "Added clean XML sitemaps, canonical tags, and authentic Product + BreadcrumbList schema (omitting review stars until genuine verified reviews exist).",
+        "Pre-render/SSR static HTML, code-split the 4.50 MB bundle, remove jQuery and the 500ms setInterval script, return true HTTP 404s, fix JSON-LD schemas, and expand sitemap.xml.",
       ],
       websiteOptimization: [
-        "Converted heavy hero/product PNGs to WebP with explicit width/height attributes to prevent CLS.",
-        "Deferred non-critical scripts and streamlined mobile collection filters.",
+        "Add explicit width/height on images to prevent CLS, remove blocking preloader overlay, and expose clean <nav> links instead of hiding desktop nav behind a 30px drawer icon.",
       ],
       finalImplementation:
-        "Produced a complete pre-launch remediation checklist separating P0 spam/indexation blockers from P1 E-E-A-T trust pages and P2 content/AEO enhancements.",
+        "Delivered a P0 (SSR/bundle split, Soft 404s, broken routes, JSON-LD) -> P1 (H1/alt fixes, template copy cleanup, Coimbatore NAP/hours/social fix, full sitemap) -> P2 (stocked brand pages, showroom proof, FAQ AEO) action plan.",
       verifiedOutcomesAndLessons: [
-        "Illustrative scenario: Replace this slot with real Search Console Coverage and PSI metrics once applied to a live client store.",
-        "Key lesson: For a brand-new e-commerce store, transparent policies and clean canonicalization outperform every black-hat shortcut without risking domain trust.",
+        "Verified directly on live site; PageSpeed Insights API returned HTTP 429 rate-limit so no Lighthouse score was guessed—bundle weight and preloader blocking were measured directly instead.",
+        "Key lesson: Local showrooms often lose organic visibility not from lack of products, but from heavy single-bundle SPAs, copy-pasted template text, and conflicting NAP/schema signals.",
       ],
     },
   },
   {
     slug: "swathika-janakiraman-portfolio-seo-audit",
-    title: "Personal Portfolio Live SEO & AEO Audit — Swathika Janakiraman",
+    title: "Digital Marketing Portfolio Build & Live SEO Audit — Swathika Janakiraman",
     category: "Personal Portfolio Audit",
-    clientType: "Swathika Janakiraman — Digital Marketer, Content & SMM Specialist (Chennai, India)",
+    clientType: "Swathika Janakiraman — Digital Marketer, Content & SMM Specialist (Chennai, India • Built Nov 2026)",
     isPlaceholder: false,
     liveUrl: "https://swathika1993.github.io/portfolio-S/",
     screenshot: "/images/case-study-swathika.svg",
     screenshotAlt:
-      "Live technical SEO, schema, and UX audit findings for swathika1993.github.io/portfolio-S/",
+      "Live portfolio build and technical SEO, schema, and UX audit findings for swathika1993.github.io/portfolio-S/",
     shortDescription:
-      "Real-world technical SEO, AEO, E-E-A-T, and UX audit of a live GitHub Pages digital marketing portfolio—uncovering CSR crawlability limits, missing robots/sitemap, schema-to-DOM gaps, and visual layout fixes.",
+      "Designed, developed, and deployed a responsive personal portfolio on GitHub Pages in November 2026 for a Chennai Digital Marketer & SMM Specialist—plus conducted a follow-up live technical SEO, AEO, and UX audit to plan next-stage SSR, sitemap, and schema refinements.",
     objectives: [
       "Audit a live personal portfolio on GitHub Pages across raw HTML crawlability, metadata, schema, E-E-A-T, and mobile UX.",
       "Identify concrete technical gaps holding back search indexing, link previews, and answer-engine retrieval.",
@@ -189,6 +247,33 @@ export const projectsData: ProjectItem[] = [
       "Add '/portfolio-S/robots.txt' and '/portfolio-S/sitemap.xml' (both currently return HTTP 404).",
       "Add '<link rel=\"canonical\" href=\"https://swathika1993.github.io/portfolio-S/\">', 'og:url', 'og:image', and a favicon link; remove obsolete '<meta name=\"keywords\">'.",
       "Add explicit width/height attributes to all 9 visible <img> tags, remove the hidden empty 10th <img> tag, and add 'url' to Person JSON-LD.",
+    ],
+    auditStepsFollowed: [
+      {
+        step: "Step 1 — Raw Pre-JS HTML & Crawl Endpoint Check",
+        detail:
+          "Fetched raw server HTML (4,601 bytes) and tested /portfolio-S/robots.txt and /portfolio-S/sitemap.xml (both returned HTTP 404).",
+      },
+      {
+        step: "Step 2 — Headless Browser DOM & Mobile Viewport Audit",
+        detail:
+          "Evaluated rendered headings (1 h1, 7 h2, 33 h3), 10 <img> nodes, 26 external links, JSON-LD alignment, and 390×844 mobile horizontal overflow.",
+      },
+      {
+        step: "Step 3 — AEO, Schema & UX Review",
+        detail:
+          "Identified FAQPage schema without visible FAQ UI, sticky header z-index overlap, cropped posters, and duplicate article links.",
+      },
+    ],
+    freeToolsUsed: [
+      {
+        tool: "Node.js Fetch Raw HTML & Status Inspector",
+        usage: "Verified CSR empty <div id='app'></div> body and HTTP 404 on robots.txt and sitemap.xml.",
+      },
+      {
+        tool: "Headless Browser DOM & Visual Audit",
+        usage: "Audited all 41 headings, image alt/dimensions, link targets, z-index bugs, and mobile responsiveness.",
+      },
     ],
     blackHatAndSpamRisks: [
       "Unintentional Schema-Content Mismatch: The <head> outputs FAQPage JSON-LD with 3 Q&As that are completely absent from the visible page—Google's structured data guidelines require markup to reflect visible page content.",
@@ -263,79 +348,6 @@ export const projectsData: ProjectItem[] = [
       verifiedOutcomesAndLessons: [
         "Strengths verified: en-IN locale, crisp meta title/description, solid Person schema base, zero console errors, and zero horizontal overflow on 390×844 mobile.",
         "Key lesson: Even a well-written single-page Vite portfolio loses crawl clarity and social preview polish when built purely client-side without robots.txt, sitemap.xml, canonicals, or schema-to-DOM alignment.",
-      ],
-    },
-  },
-  {
-    slug: "devops-backed-seo-foundation-build",
-    title: "Performance-First Portfolio Architecture (DevOps × Technical SEO)",
-    category: "Technical SEO",
-    clientType: "Technical Portfolio Architecture (Self-Built Reference Blueprint)",
-    isPlaceholder: true,
-    liveUrl: "",
-    screenshot: "/images/project-template-3.svg",
-    screenshotAlt:
-      "Architecture diagram illustrating build-time static HTML generation, sitemap automation, and Core Web Vitals checks",
-    shortDescription:
-      "Reference portfolio architecture demonstrating how DevOps and build-pipeline practices translate into fast static HTML rendering, automated sitemaps, zero broken links, and validated JSON-LD.",
-    objectives: [
-      "Eliminate client-side rendering delays on key content routes.",
-      "Ensure predictable build-time generation of sitemaps, robots.txt, and canonical metadata.",
-      "Maintain clean Git-tracked configuration for rapid content updates.",
-    ],
-    seoStrategy: [
-      "Pair static-first HTML output with centralized TypeScript data configs so SEO metadata never drifts from visible content.",
-    ],
-    onPageImprovements: [
-      "Enforce strict heading hierarchy (one H1 per route) and semantic landmark coverage across every page.",
-      "Include structured comparison tables, AEO direct-answer blocks, and clear internal cross-links.",
-    ],
-    technicalImplementations: [
-      "Static HTML export (31 routes) for instant first-paint crawlability.",
-      "Automated sitemap.xml and robots.txt generation during build.",
-      "Font optimization via next/font with swap behavior and zero layout shift.",
-    ],
-    metaOptimizationExample: {
-      beforeTitle: "My Website",
-      afterTitle: "Technical SEO Specialist India | DevOps-Backed SEO & AEO",
-      beforeDescription: "Personal website.",
-      afterDescription:
-        "Fast, crawlable portfolio website engineered with static HTML delivery, clean Core Web Vitals, and structured data.",
-    },
-    structureImprovements: [
-      "Centralized metadata, schema builders, and content modules for zero duplicate boilerplate.",
-    ],
-    toolsUsed: ["Next.js", "TypeScript", "Tailwind CSS", "Lighthouse", "Git & GitHub"],
-    verifiedResults:
-      "Local build verified: 31/31 static routes exported, 27 HTML pages audited with 0 duplicate titles/descriptions, 0 broken internal links, and 93 valid JSON-LD objects.",
-    caseStudy: {
-      overview:
-        "Demonstrates how technical operations discipline—build automation, lightweight bundles, and clean asset pipelines—produces a reliable foundation for Technical SEO.",
-      initialRequirements: [
-        "Static-hosting compatibility (GitHub Pages readiness).",
-        "Sub-second interaction responsiveness and clean mobile rendering.",
-      ],
-      challengesIdentified: [
-        "Many modern React portfolios ship client-only shells that hide content pre-JS and miss sitemaps or canonicals.",
-      ],
-      seoAnalysis:
-        "Audited bundle size, DOM render order, canonical consistency, and schema integrity across all routes.",
-      keywordStrategy:
-        "Targeted long-tail technical architecture and SEO-friendly development queries relevant to Indian startups and hiring teams.",
-      onPageWork: [
-        "Structured clear H1/H2 outlines and descriptive internal anchors.",
-      ],
-      technicalImprovements: [
-        "Implemented static export, clean 404 page, robots.txt, sitemap.xml, and JSON-LD builders.",
-      ],
-      websiteOptimization: [
-        "Minimized third-party scripts and honored prefers-reduced-motion.",
-      ],
-      finalImplementation:
-        "Produced a repeatable technical SEO portfolio blueprint.",
-      verifiedOutcomesAndLessons: [
-        "Local checks passed cleanly; live Google Search Console coverage and field Core Web Vitals pending public deployment.",
-        "Lesson learned: Engineering cleanliness and Technical SEO reinforce each other at every layer.",
       ],
     },
   },

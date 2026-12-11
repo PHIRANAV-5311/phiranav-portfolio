@@ -4,93 +4,92 @@ export interface TimelineStage {
   title: string;
   summary: string;
   keyTakeaways: string[];
-  /** Optional editable timeframe (left generic by default so no dates are fabricated) */
   editablePeriod: string;
 }
 
 export const careerTimeline: TimelineStage[] = [
   {
     step: 1,
-    phaseLabel: "Foundation",
-    title: "DevOps & Technical Operations Learning",
-    editablePeriod: "Stage 01 — Editable Timeframe",
+    phaseLabel: "Education",
+    title: "Higher Secondary Certificate (HSC)",
+    editablePeriod: "June 2018 – May 2019",
     summary:
-      "Built foundational skills in Linux environments, Git/GitHub version control, Docker containers, CI/CD concepts, cloud infrastructure, and web server configuration.",
+      "Completed Higher Secondary education at Government Boys Higher Secondary School, establishing academic fundamentals before pursuing Computer Science.",
     keyTakeaways: [
-      "Understood how HTTP requests, DNS, SSL/HTTPS, and caching layers operate in production.",
-      "Learned automated build pipelines and clean deployment workflows.",
+      "Institution: Government Boys Higher Secondary School.",
+      "Built analytical and structured study habits.",
     ],
   },
   {
     step: 2,
-    phaseLabel: "Architecture",
-    title: "Understanding Website Architecture & Performance",
-    editablePeriod: "Stage 02 — Editable Timeframe",
+    phaseLabel: "Undergraduate Degree",
+    title: "B.Sc. Computer Science – Distance Education",
+    editablePeriod: "2021 – 2024",
     summary:
-      "Connected infrastructure decisions directly to frontend speed, server response times, static vs. dynamic rendering, and reliable HTML delivery.",
+      "Graduated with a B.Sc. in Computer Science from Alagappa University, building core technical understanding of programming, web structures, systems, and DevOps-aligned operations.",
     keyTakeaways: [
-      "Observed how bloated assets, unoptimized fonts, and misconfigured headers degrade user experience.",
-      "Practiced optimizing static assets, semantic markup, and clean routing structures.",
+      "Institution: Alagappa University.",
+      "Developed practical familiarity with HTML/web architecture, Git/GitHub, Linux, and technical troubleshooting.",
     ],
   },
   {
     step: 3,
-    phaseLabel: "Discovery",
-    title: "Developing Interest in SEO & Digital Marketing",
-    editablePeriod: "Stage 03 — Editable Timeframe",
+    phaseLabel: "Career Development",
+    title: "SSC CGL – Competitive Examination Preparation",
+    editablePeriod: "March 2025 – August 2026",
     summary:
-      "Recognized that well-engineered websites only create business value when target audiences can actually discover them on search engines.",
+      "Prepared intensively for the Staff Selection Commission Combined Graduate Level examination, sharpening quantitative aptitude, logical reasoning, and general awareness.",
     keyTakeaways: [
-      "Explored how search crawlers parse the same HTML, sitemaps, and server responses managed in technical operations.",
-      "Committed to bridging technical execution with organic growth strategy.",
+      "Strengthened data interpretation, analytical problem-solving, and disciplined documentation.",
+      "Clarified long-term career direction toward Digital Marketing and Search Engine Optimization.",
     ],
   },
   {
     step: 4,
-    phaseLabel: "Core Craft",
-    title: "Learning On-Page, Technical & Off-Page SEO",
-    editablePeriod: "Stage 04 — Editable Timeframe",
+    phaseLabel: "SEO & AEO Foundations",
+    title: "Mastering On-Page, Technical, Off-Page SEO, AEO & GEO",
+    editablePeriod: "2026",
     summary:
-      "Studied keyword research, search intent mapping, meta tag optimization, heading hierarchy, canonicalization, schema markup, and ethical backlink evaluation.",
+      "Studied keyword research, search intent analysis, meta optimization, crawlability, XML sitemaps, robots.txt, backlink fundamentals, Google Ads basics, and Answer/Generative Engine Optimization.",
     keyTakeaways: [
-      "Practiced auditing crawlability, indexability, duplicate URLs, and Core Web Vitals.",
-      "Adopted human-first content structuring paired with clean technical signals.",
+      "Connected Computer Science & DevOps technical thinking directly to Technical SEO and Core Web Vitals.",
+      "Adopted ethical, data-informed SEO practices with zero black-hat shortcuts.",
     ],
   },
   {
     step: 5,
-    phaseLabel: "Practical Builds",
-    title: "Creating SEO-Optimized Portfolio Websites",
-    editablePeriod: "Stage 05 — Editable Timeframe",
+    phaseLabel: "Portfolio Build",
+    title: "Digital Marketing Portfolio Website – Design & SEO Optimisation",
+    editablePeriod: "November 2026",
     summary:
-      "Applied technical and on-page SEO principles to design and build fast, search-friendly portfolio websites for users and clients.",
+      "Designed, developed, and deployed a responsive personal portfolio site on GitHub Pages (swathika1993.github.io/portfolio-S/) for a Digital Marketer and SMM Specialist.",
     keyTakeaways: [
-      "Implemented clean URL hierarchies, custom metadata, Open Graph tags, XML sitemaps, and responsive layouts.",
-      "Validated mobile usability, semantic HTML, and zero-console-error builds.",
+      "Conducted comprehensive on-page and technical SEO optimization across title tags, meta descriptions, semantic headings (H1–H3), and image alt text.",
+      "Followed up with a structured live crawl & UX audit to identify SSR, sitemap, and schema improvements.",
     ],
   },
   {
     step: 6,
-    phaseLabel: "Expansion",
-    title: "Exploring Google Ads & Answer Engine Optimization (AEO)",
-    editablePeriod: "Stage 06 — Editable Timeframe",
+    phaseLabel: "Live Business Audit",
+    title: "Technical & Local SEO Audit — BeautyWares (Coimbatore)",
+    editablePeriod: "December 2026",
     summary:
-      "Expanded into Google Search Ads fundamentals—campaign structure, keyword targeting, landing page alignment—alongside AEO for AI-powered search.",
+      "Executed an independent technical, on-page, Local SEO (Coimbatore), JSON-LD schema, and E-E-A-T diagnostic audit of beautywares.in using free tools.",
     keyTakeaways: [
-      "Structured content with direct answers, clear entities, and validated JSON-LD for AI Overviews and answer engines.",
-      "Connected landing page speed and message match to paid search quality.",
+      "Identified CSR shell limitations, 4.50 MB JS bundle bloat, Soft 404s, broken JSON-LD schemas, and Coimbatore NAP conflicts.",
+      "Delivered a prioritized P0/P1/P2 remediation roadmap.",
     ],
   },
   {
     step: 7,
     phaseLabel: "Current Focus",
-    title: "Transitioning Into a Dedicated SEO & Digital Marketing Career",
-    editablePeriod: "Stage 07 — Present",
+    title: "Seeking Entry-Level SEO & Digital Marketing Opportunities",
+    editablePeriod: "Present",
     summary:
-      "Actively partnering with Indian businesses, startups, and hiring teams seeking a technically grounded SEO specialist who understands both strategy and website engineering.",
+      "Based in Kavindapadi, Erode, Tamil Nadu—actively seeking an entry-level SEO / Digital Marketing role in India and taking on hands-on website SEO audits.",
     keyTakeaways: [
-      "Delivering structured technical audits, on-page improvements, and search-ready web builds.",
-      "Maintaining disciplined monthly measurement and continuous learning.",
+      "Bringing Computer Science + DevOps technical depth to Technical SEO, On-Page SEO, AEO/GEO, and search-ready web builds.",
+      "Committed to continuous hands-on learning and transparent measurement.",
     ],
   },
 ];

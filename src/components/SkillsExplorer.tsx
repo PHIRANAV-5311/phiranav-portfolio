@@ -30,7 +30,7 @@ export function SkillsExplorer() {
   const toolCategories = [
     "All",
     "SEO and Analytics",
-    "Digital Marketing",
+    "Digital Marketing & CMS",
     "Development and DevOps",
   ] as const;
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { projectsData } from "@/data/projects";
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata, withBasePath } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -41,7 +41,7 @@ export default function CaseStudiesPage() {
           >
             <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] lg:col-span-5">
               <img
-                src={project.screenshot}
+                src={withBasePath(project.screenshot)}
                 alt={project.screenshotAlt}
                 width={960}
                 height={560}

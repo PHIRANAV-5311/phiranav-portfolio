@@ -19,7 +19,7 @@ import { skillCategories } from "@/data/skills";
 import { servicesData } from "@/data/services";
 import { projectsData } from "@/data/projects";
 import { aeoQuestions } from "@/data/aeo";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, withBasePath } from "@/lib/seo";
 import { WaterfallEntry, StagedReveal } from "@/components/MotionEffects";
 import { Hero3DComposition } from "@/components/Hero3DComposition";
 import { SeoProcessTimeline } from "@/components/SeoProcessTimeline";
@@ -153,20 +153,19 @@ export default function HomePage() {
           <StagedReveal className="grid gap-10 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                DevOps to Digital Marketing
+                Computer Science &amp; Technical SEO
               </p>
               <h2
                 id="about-preview-heading"
                 className="mt-2 font-display text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl"
               >
-                From Infrastructure Reliability to Organic Search Growth
+                From Computer Science Foundations to Organic Search Growth
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[var(--ink-secondary)]">
-                My transition from DevOps and technical operations into Digital Marketing and SEO is
-                intentional. Working around Linux environments, deployments, and web architecture
-                revealed a recurring gap: technically clean websites often remain invisible without
-                search strategy, while marketing campaigns struggle when underlying websites are
-                slow or poorly structured.
+                As a B.Sc. Computer Science graduate from Erode, Tamil Nadu, I pair technical
+                knowledge of web architecture, Linux/Git workflows, and rendering behavior with
+                foundational On-Page, Technical, Off-Page SEO, and AEO &amp; GEO practices—focused
+                on building fast, crawlable websites through ethical, data-informed execution.
               </p>
 
               <p className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 text-sm leading-relaxed text-[var(--ink-primary)]">
@@ -298,8 +297,8 @@ export default function HomePage() {
                 Featured SEO Portfolio Projects
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-[var(--ink-secondary)]">
-                SEO-optimized portfolio website builds showcasing clean architecture, metadata
-                improvements, and technical foundations. Editable placeholders are clearly labeled.
+                Real-world technical, local, and AEO audits conducted on live websites—documenting
+                verified crawlability, schema, and E-E-A-T findings with zero fabricated metrics.
               </p>
             </div>
             <Link
@@ -318,7 +317,7 @@ export default function HomePage() {
               >
                 <div className="overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
                   <img
-                    src={project.screenshot}
+                    src={withBasePath(project.screenshot)}
                     alt={project.screenshotAlt}
                     width={960}
                     height={560}

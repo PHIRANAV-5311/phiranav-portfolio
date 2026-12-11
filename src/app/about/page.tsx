@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { careerTimeline } from "@/data/timeline";
-import { buildBreadcrumbSchema, buildPageMetadata, buildProfilePageSchema } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata, buildProfilePageSchema, withBasePath } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -28,37 +28,34 @@ export default function AboutPage() {
       <section className="grid gap-10 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-8">
           <h1 className="font-display text-3xl font-bold text-[var(--ink-primary)] sm:text-4xl">
-            From DevOps Infrastructure to Search Engine Optimization
+            Computer Science Graduate Transitioning to SEO &amp; Digital Marketing
           </h1>
           <p className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--accent-soft)] p-4 text-sm leading-relaxed text-[var(--ink-primary)]">
-            <strong>Direct Summary:</strong> {siteConfig.usp} Moving from technical operations into
-            Digital Marketing brings engineering clarity to crawlability, Core Web Vitals, clean
-            deployments, and Answer Engine Optimization (AEO).
+            <strong>Career Objective:</strong> {siteConfig.careerObjective}
           </p>
 
           <div className="prose-measure mt-6 space-y-4 text-base leading-relaxed text-[var(--ink-secondary)]">
             <p>
-              My professional path began in DevOps and technical operations—working with Linux
-              environments, Git repositories, containers, deployment pipelines, and web hosting
-              fundamentals. Over time, I became deeply interested in what happens after a website is
-              deployed: how search engines discover URLs, evaluate page performance, and decide
-              which pages deserve visibility.
+              I hold a <strong>B.Sc. in Computer Science (2021–2024)</strong> from Alagappa
+              University and come from Kavindapadi, Erode, Tamil Nadu. Between March 2025 and August
+              2026, I dedicated time to SSC CGL competitive exam preparation—building strong
+              quantitative aptitude, logical reasoning, and structured analytical habits before
+              focusing full-time on Digital Marketing and Search Engine Optimization.
             </p>
             <p>
-              That curiosity led me into Search Engine Optimization and Digital Marketing. While
-              studying On-Page SEO, Technical SEO, Off-Page SEO, and Google Ads, I realized my
-              technical background wasn&apos;t separate from marketing—it was a practical
-              advantage. Understanding HTTP response codes, caching, render blocking, and clean
-              HTML architecture makes it much easier to diagnose why websites lose crawl efficiency
-              or fail mobile speed thresholds.
+              My technical foundation in computer science, Linux, Git/GitHub, and web deployment
+              gives me a practical edge in Technical SEO: understanding HTTP response codes,
+              client-side vs. static rendering, Core Web Vitals, and clean HTML structure makes it
+              straightforward to spot why websites lose crawl efficiency or fail speed checks.
             </p>
             <p>
-              To turn study into practical execution, I built SEO-optimized portfolio websites for
-              users—applying semantic HTML, descriptive metadata, XML sitemaps, mobile-first design,
-              and Schema.org structured data from the start. Today, I am transitioning intentionally
-              into a dedicated SEO &amp; Digital Marketing career in India, focused on honest work,
-              measurable foundations, and continuous improvement across traditional SEO and AI-driven
-              Answer Engine Optimization (AEO).
+              To turn foundational study into real output, I designed, developed, and deployed a
+              responsive portfolio website on GitHub Pages in November 2026 for a Digital Marketer
+              and SMM Specialist ({" "}
+              <code className="font-mono text-xs">swathika1993.github.io/portfolio-S/</code>), and
+              subsequently conducted live technical SEO, Local SEO, and E-E-A-T diagnostic audits
+              including a full audit of a Coimbatore tiles showroom ({" "}
+              <code className="font-mono text-xs">beautywares.in</code>).
             </p>
           </div>
         </div>
@@ -72,11 +69,21 @@ export default function AboutPage() {
           </h2>
           <p className="mt-1 text-xs font-medium text-[var(--accent-primary)]">{siteConfig.roleTitle}</p>
           <p className="mt-2 font-mono text-xs text-[var(--ink-muted)]">
-            Target Market: {siteConfig.location.country} • English SEO &amp; AEO
+            {siteConfig.location.city} • English SEO &amp; AEO
           </p>
           <p className="mt-4 border-t border-[var(--divider-subtle)] pt-4 text-sm text-[var(--ink-secondary)]">
             {siteConfig.contact.availabilityNote}
           </p>
+          <ul className="mt-4 space-y-1.5 text-xs text-[var(--ink-secondary)]">
+            <li>
+              <strong className="text-[var(--ink-primary)]">Email:</strong>{" "}
+              {siteConfig.contact.email}
+            </li>
+            <li>
+              <strong className="text-[var(--ink-primary)]">Phone / WhatsApp:</strong>{" "}
+              {siteConfig.contact.whatsappDisplay}
+            </li>
+          </ul>
           <div className="mt-5 flex flex-wrap gap-2.5">
             <Link
               href="/projects"
@@ -85,7 +92,7 @@ export default function AboutPage() {
               Explore Projects
             </Link>
             <a
-              href={siteConfig.resumePath}
+              href={withBasePath(siteConfig.resumePath)}
               download
               className="rounded-xl border border-[var(--border-subtle)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
             >
@@ -93,6 +100,43 @@ export default function AboutPage() {
             </a>
           </div>
         </aside>
+      </section>
+
+      {/* Education & Career Development */}
+      <section aria-labelledby="education-heading" className="mt-16">
+        <h2
+          id="education-heading"
+          className="font-display text-2xl font-bold text-[var(--ink-primary)]"
+        >
+          Education &amp; Career Development
+        </h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {siteConfig.education.map((edu) => (
+            <div
+              key={edu.degree}
+              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
+            >
+              <p className="font-mono text-xs font-semibold text-[var(--accent-primary)]">
+                {edu.period}
+              </p>
+              <h3 className="mt-2 font-display text-base font-bold text-[var(--ink-primary)]">
+                {edu.degree}
+              </h3>
+              <p className="mt-1 text-sm text-[var(--ink-secondary)]">{edu.institution}</p>
+            </div>
+          ))}
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+            <p className="font-mono text-xs font-semibold text-[var(--accent-primary)]">
+              {siteConfig.careerDevelopment.period}
+            </p>
+            <h3 className="mt-2 font-display text-base font-bold text-[var(--ink-primary)]">
+              {siteConfig.careerDevelopment.title}
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              {siteConfig.careerDevelopment.description}
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* How DevOps & SEO Complement Each Other */}
